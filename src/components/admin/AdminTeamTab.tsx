@@ -1,44 +1,24 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, Edit3, Save, X, UserCheck } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
-import { OsTeamMember } from '../desktop/osDataTypes';
-import { AdminRole, ROLE_DEFINITIONS, recordAuditLog } from './admin-types';
+import { Plus, Trash2, Edit3, Save, X } from 'lucide-react';
+import type { OsTeamMember } from '../../domains/team/team-types';
+import { getMemberInitials } from '../../domains/team/team-service';
+import {
+  EMPTY_MEMBER_FORM,
+  ROLE_DEFINITIONS,
+  type AdminRole,
+  type MemberFormState,
+} from '../../domains/admin/admin-types';
+import { mapMemberToFormState } from '../../domains/admin/admin-mappers';
+import {
+  deleteAdminTeamMember,
+  saveAdminTeamMember,
+} from '../../domains/admin/admin-service';
 import { soundFx } from '../../lib/soundFx';
 
 interface AdminTeamTabProps {
   role: AdminRole;
   teamMembers: OsTeamMember[];
   onRefresh: () => void;
-}
-
-interface MemberFormState {
-  id?: string;
-  name: string;
-  role: string;
-  bio: string;
-  skillsInput: string;
-  github_url: string;
-  linkedin_url: string;
-  order_index: number;
-}
-
-const EMPTY_MEMBER: MemberFormState = {
-  name: '',
-  role: 'Architecte Systèmes // Associate',
-  bio: '',
-  skillsInput: 'Rust, TypeScript, PostgreSQL',
-  github_url: '',
-  linkedin_url: '',
-  order_index: 1,
-};
-
-function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || '')
-    .join('');
 }
 
 export default function AdminTeamTab({
@@ -53,21 +33,12 @@ export default function AdminTeamTab({
 
   const handleStartCreate = () => {
     soundFx.playClick();
-    setEditing({ ...EMPTY_MEMBER, order_index: teamMembers.length });
+    setEditing({ ...EMPTY_MEMBER_FORM, order_index: teamMembers.length });
   };
 
   const handleStartEdit = (member: OsTeamMember) => {
     soundFx.playClick();
-    setEditing({
-      id: member.id,
-      name: member.name,
-      role: member.role,
-      bio: member.bio || '',
-      skillsInput: (member.skills || []).join(', '),
-      github_url: member.github_url || '',
-      linkedin_url: member.linkedin_url || '',
-      order_index: member.order_index || 0,
-    });
+    setEditing(mapMemberToFormState(member));
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -77,58 +48,29 @@ export default function AdminTeamTab({
     setSaving(true);
     setFeedback(null);
 
-    const skills = editing.skillsInput
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
+    const result = await saveAdminTeamMember({ role, form: editing });
+    setSaving(false);
 
-    const payload = {
-      name: editing.name.trim(),
-      role: editing.role.trim(),
-      bio: editing.bio.trim() || null,
-      skills,
-      github_url: editing.github_url.trim() || null,
-      linkedin_url: editing.linkedin_url.trim() || null,
-      order_index: Number(editing.order_index) || 0,
-      avatar_url: null,
-    };
-
-    try {
-      if (editing.id && !editing.id.startsWith('member-') && editing.id.length > 20) {
-        const { error } = await supabase
-          .from('team_members')
-          .update(payload)
-          .eq('id', editing.id);
-        if (error) throw error;
-        await recordAuditLog(role, 'UPDATE_MEMBER', `Mise à jour de ${payload.name}`);
-      } else {
-        const { error } = await supabase.from('team_members').insert([payload]);
-        if (error) throw error;
-        await recordAuditLog(role, 'CREATE_MEMBER', `Ajout du membre ${payload.name}`);
-      }
-
-      soundFx.playUnlock();
-      setEditing(null);
-      setFeedback('Profil membre enregistré avec succès.');
-      onRefresh();
-    } catch (err: any) {
-      setFeedback(`Erreur Supabase : ${err?.message || 'Vérifiez la migration SQL.'}`);
-    } finally {
-      setSaving(false);
+    if (!result.ok) {
+      setFeedback(`Erreur Supabase : ${result.error || 'Vérifiez la migration SQL.'}`);
+      return;
     }
+
+    soundFx.playUnlock();
+    setEditing(null);
+    setFeedback('Profil membre enregistré avec succès.');
+    onRefresh();
   };
 
   const handleDelete = async (member: OsTeamMember) => {
     if (!perms.canDelete) return;
     soundFx.playClick();
-    try {
-      const { error } = await supabase.from('team_members').delete().eq('id', member.id);
-      if (error) throw error;
-      await recordAuditLog(role, 'DELETE_MEMBER', `Retrait du membre ${member.name}`);
-      onRefresh();
-    } catch (err: any) {
-      setFeedback(`Suppression impossible : ${err?.message}`);
+    const result = await deleteAdminTeamMember({ role, member });
+    if (!result.ok) {
+      setFeedback(`Suppression impossible : ${result.error}`);
+      return;
     }
+    onRefresh();
   };
 
   return (
@@ -258,7 +200,7 @@ export default function AdminTeamTab({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-xl bg-accent/20 border border-accent/30 flex items-center justify-center text-accent font-mono font-bold text-xs shrink-0">
-                  {getInitials(member.name)}
+                  {getMemberInitials(member.name)}
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
@@ -300,4 +242,3 @@ export default function AdminTeamTab({
     </div>
   );
 }
-

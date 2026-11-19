@@ -18,7 +18,7 @@ if (!existsSync(src)) {
 const svg = readFileSync(src, 'utf-8');
 const resvg = new Resvg(svg, {
   fitTo: { mode: 'width', value: 1200 },
-  background: '#0a0a0a',
+  background: '#09090C',
   font: {
     // System fallback is fine; we don't ship custom fonts here.
     loadSystemFonts: true,

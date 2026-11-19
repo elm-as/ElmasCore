@@ -1,14 +1,29 @@
 /// <reference types="vite/client" />
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const PLACEHOLDER_URL = 'https://placeholder.supabase.co';
+const PLACEHOLDER_KEY = 'placeholder';
 
-if (!supabaseUrl || !supabaseAnonKey) {
+const viteEnv = (import.meta as { env?: Record<string, string | undefined> }).env;
+const supabaseUrl = (viteEnv?.VITE_SUPABASE_URL ?? '').trim();
+const supabaseAnonKey = (viteEnv?.VITE_SUPABASE_ANON_KEY ?? '').trim();
+
+const hasValidUrl = Boolean(supabaseUrl) && supabaseUrl !== PLACEHOLDER_URL;
+const hasValidKey = Boolean(supabaseAnonKey) && supabaseAnonKey !== PLACEHOLDER_KEY;
+const supabaseConfigured = hasValidUrl && hasValidKey;
+
+if (!supabaseConfigured) {
   console.warn('Supabase credentials missing. Data will be read-only from static fallback.');
 }
 
+/**
+ * Returns true when valid Supabase environment credentials are configured.
+ */
+export function isSupabaseConfigured(): boolean {
+  return supabaseConfigured;
+}
+
 export const supabase = createClient(
-  supabaseUrl || 'https://placeholder.supabase.co',
-  supabaseAnonKey || 'placeholder'
+  supabaseConfigured ? supabaseUrl : PLACEHOLDER_URL,
+  supabaseConfigured ? supabaseAnonKey : PLACEHOLDER_KEY
 );

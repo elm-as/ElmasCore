@@ -174,6 +174,8 @@ WHERE logo_url LIKE '%DA-1%'
    OR logo_url LIKE '%DA-2%'
    OR logo_url LIKE '%Nouvelle DA%'
    OR logo_url LIKE '%elmas-dev%'
+   OR logo_url LIKE '%ai-recruit%'
+   OR logo_url LIKE '%placehold.co%'
    OR logo_url LIKE '%placeholder%'
    OR logo_url LIKE '%unsplash.com%';
 
@@ -181,118 +183,285 @@ UPDATE projects
 SET screenshots = '{}'::text[]
 WHERE array_to_string(screenshots, ',') LIKE '%unsplash.com%'
    OR array_to_string(screenshots, ',') LIKE '%DA-1%'
-   OR array_to_string(screenshots, ',') LIKE '%DA-2%';
+   OR array_to_string(screenshots, ',') LIKE '%DA-2%'
+   OR array_to_string(screenshots, ',') LIKE '%ai-recruit%'
+   OR array_to_string(screenshots, ',') LIKE '%placehold.co%';
 
 UPDATE team_members
 SET avatar_url = NULL
 WHERE avatar_url LIKE '%placeholder%'
+   OR avatar_url LIKE '%placehold.co%'
+   OR avatar_url LIKE '%ai-recruit%'
    OR avatar_url LIKE '%elmas-dev%'
    OR avatar_url LIKE '%unsplash.com%';
 
--- 12. Insertion des projets souverains Elmas Core (logo_url = NULL, zéro mock logo)
+-- 11b. Purge des projets placeholders, vides ou retirés du catalogue actif
+DELETE FROM projects
+WHERE slug IN (
+  'netguard', 'ai-recrut', 'ai-recruit', 'neural-recruit',
+  'med-connect', 'bio-archive-icd10', 'datasci-os', 'scholarly-erp',
+  'ghost-shard', 'orion-os', 'vanguard-sec', 'morphic',
+  'commit-sonata', 'helios-vision', 'helix-cognitive', 'pulse-ui',
+  'zenith-quantum', 'kripton', 'aether', 'daloamarket'
+);
+
+-- 12. Insertion des 15 projets réels curés depuis https://github.com/elm-as
 INSERT INTO projects (slug, title, category, short_desc, full_desc, status, tags, stats, features, screenshots, logo_url, links, is_new, type, domain)
 VALUES
 (
-  'dayana-os',
-  'DayanaOS — Sovereign Desktop & Kernel',
-  'System Architecture',
-  'Environnement de travail souverain, gestionnaire de fenêtres haute densité et outils systèmes en Rust/Tauri.',
-  'Système d''exploitation bureau et web conçu en Côte d''Ivoire pour offrir une station de travail ultra-légère (< 45 Mo RAM en natif). Architecture modulaire sans télémétrie intrusive, intégrant un shell système dédié et un gestionnaire de fenêtres matériel.',
+  'openstats',
+  'OpenStats — Studio Statistique Souverain',
+  'Data & AI',
+  'Suite analytique desktop open-source (Python, DuckDB, SciPy) pour statistiques inférentielles et exploration locale sans cloud.',
+  'Station d''analyse statistique et économétrique exécutée intégralement en local. OpenStats embarque DuckDB, SciPy et des tests paramétriques/non-paramétriques reproductibles avec export natif Windows (.exe v1.0.0-rc.2).',
   'Operational',
-  '{"Rust", "Tauri v2", "React 19", "TypeScript", "Kernel"}',
-  '{"RAM": "< 45 Mo", "Boot": "0.18s", "Architecture": "Zero-Bloat"}'::jsonb,
-  '{"Gestionnaire de fenêtres multi-instances avec isolation d''état", "Shell interactif Dayana Kernel CLI intégré", "Moteur audio procédural Web Audio API sans fichiers externes", "Gouvernance SysAdmin par rôle intégrée"}',
-  '{}',
+  '{"Python", "DuckDB", "SciPy", "Statistics", "Desktop"}',
+  '{"Release": "v1.0.0-rc.2", "Moteur": "DuckDB + SciPy", "Exécution": "100% Local"}'::jsonb,
+  '{"Tests statistiques paramétriques, non-paramétriques et intervalles bootstrap", "Ingestion haute vitesse CSV/Parquet via DuckDB embarqué", "Pipeline reproductible exportable sans dépendance cloud", "Binaire Windows autonome packagé via PyInstaller"}',
+  '{"/projects/openstats.png"}',
   NULL,
-  '{"github": "https://github.com/elm-as"}'::jsonb,
+  '{"github": "https://github.com/elm-as/OpenStats", "exe": "https://github.com/elm-as/OpenStats/releases/latest", "docs": "https://github.com/elm-as/OpenStats#readme"}'::jsonb,
   true,
   'System',
-  'Enterprise'
+  'Data Science'
 ),
 (
-  'daloamarket',
-  'DaloaMarket & Delivery Engine',
+  'dm-dd',
+  'DaloaMarket & DaloaDelivery (DM & DD)',
   'Production Systems',
-  'Architecture e-commerce et logistique temps-réel avec gestion de transactions critiques.',
-  'Une plateforme transactionnelle et logistique complète mettant l''accent sur la cohérence des données. Le système implémente une gestion de crédits sécurisée via PostgreSQL RLS, une messagerie bidirectionnelle et un moteur d''indexation optimisé.',
+  'Écosystème e-commerce et logistique au dernier kilomètre en production (Web, Google Play, Escrow DaloaPay & Dispatch temps réel).',
+  'Plateforme multi-services unifiant DaloaMarket-v2, les applications mobiles DaloaMarket-App (Google Play Live) et DaloaDelivery-App, le portail logistique DaloaDelivery, le microservice séquestre DaloaPay et la documentation VitePress officielle.',
   'Operational',
-  '{"Flutter", "React", "Supabase", "PostgreSQL RLS"}',
-  '{"Uptime": "99.9%", "Sync": "Temps-réel"}'::jsonb,
-  '{"Contrôle d''accès granulaire via politiques PostgreSQL RLS", "Architecture State-Sync pour la messagerie temps-réel", "Pipeline de validation de transactions côté serveur", "Interface responsive haute densité"}',
-  '{}',
+  '{"TypeScript", "PostgreSQL RLS", "Escrow", "Mobile", "Production"}',
+  '{"Modules": "6 Dépôts", "Store": "Google Play Live", "Paiement": "Escrow RLS"}'::jsonb,
+  '{"Marketplace temps réel connectant commerçants et acheteurs à Daloa", "Dispatch de coursiers et suivi géolocalisé au dernier kilomètre (DaloaDelivery)", "Microservice de séquestre financier, webhooks et payouts (DaloaPay)", "Portail documentaire VitePress & monitoring Upptime automatisé"}',
+  '{"/projects/dm-dd.png"}',
   NULL,
-  '{"demo": "https://daloamarket.shop", "github": "https://github.com/elm-as/daloamarket"}'::jsonb,
-  false,
-  'Mobile',
-  'FinTech'
-),
-(
-  'bio-archive-icd10',
-  'Bio-Archive (ICD-10 Medical Core)',
-  'Production Systems',
-  'Utilitaire de diagnostic médical offline-first pour zones à faible connectivité.',
-  'Une Progressive Web App conçue pour la résilience hospitalière. Elle indexe et rend consultable instantanément l''intégralité de la classification OMS ICD-10 sans connexion internet via IndexedDB.',
-  'Operational',
-  '{"React", "IndexedDB", "Service Workers", "PWA"}',
-  '{"Entrées": "10 400+", "Cache": "100% Local"}'::jsonb,
-  '{"Service Worker personnalisé pour le support hors-ligne total", "Moteur de recherche par distance de Levenshtein", "Persistance locale via API IndexedDB"}',
-  '{}',
-  NULL,
-  '{"github": "https://github.com/elm-as/med-connect"}'::jsonb,
-  false,
-  'Web Application',
-  'Health'
-),
-(
-  'datasci-os',
-  'DataSci OS — Canevas Analytique',
-  'Data & AI',
-  'OS no-code/low-code d''analyse de données en canevas de cartes modulaires.',
-  'Système orienté Data Scientist proposant des canevas de cartes interactifs pour ingérer, nettoyer, profiler et explorer des datasets CSV/XLSX sans écrire de code.',
-  'Operational',
-  '{"Python", "Web Workers", "Data Analysis", "Canvas"}',
-  '{"Vitesse": "2 ms/ligne", "Moteur": "Multi-Worker"}'::jsonb,
-  '{"Canevas de cartes modulaires", "Connecteurs CSV/XLSX multi-threadés", "Exploration visuelle sans code"}',
-  '{}',
-  NULL,
-  '{"github": "https://github.com/elm-as/datasci-os"}'::jsonb,
+  '{"website": "https://daloamarket.com", "demo": "https://delivery.daloamarket.com", "playstore": "https://play.google.com/store/apps/details?id=com.daloamarket.app", "github": "https://github.com/elm-as/DaloaMarket-v2", "docs": "https://github.com/elm-as/docs.daloamarket.ci"}'::jsonb,
   true,
-  'AI',
-  'Enterprise'
+  'Mobile',
+  'FinTech & Logistics'
 ),
 (
-  'scholarly-erp',
-  'Scholarly ERP — Gouvernance Académique',
+  'nerdsbattle',
+  'NerdsBattle — Arène Éducative Compétitive',
   'Production Systems',
-  'Infrastructure ERP centralisée pour la gestion académique et financière.',
-  'Solution de gestion intégrée pour les institutions éducatives. Concentre la complexité métier dans une suite d''outils auditables couvrant la scolarité, la facturation et le suivi pédagogique multi-acteurs.',
+  'Plateforme mobile et moteur temps réel de duels de révisions scolaires (Flutter, Supabase, WebSockets & microservice IA).',
+  'Écosystème EdTech compétitif structuré en trois dépôts complémentaires : le client mobile Flutter (NerdsBattle_app), le noyau temps réel et classement ELO (NerdsBattle) et le microservice de génération adaptative (nerdsbattle-ai-service).',
   'Operational',
-  '{"TypeScript", "PostgreSQL", "React", "RBAC"}',
-  '{"Sync": "Transactionnel", "Audit": "100% Tracé"}'::jsonb,
-  '{"Moteur de calcul de moyennes à haute précision", "Journal d''audit transactionnel pour la comptabilité", "Hiérarchie de permissions RBAC granulaire"}',
-  '{}',
+  '{"Flutter", "Dart", "Supabase", "Node.js", "EdTech"}',
+  '{"Modules": "3 Dépôts", "Client": "Flutter + APK", "Mode": "Duels Temps Réel"}'::jsonb,
+  '{"Matchmaking compétitif et duels chronométrés en temps réel", "Application mobile Flutter avec persistance et classement Supabase", "Microservice dédié de calibration et génération de questions (nerdsbattle-ai-service)", "Build Android distribué directement depuis le dépôt principal"}',
+  '{"/projects/nerdsbattle.png"}',
   NULL,
-  '{"github": "https://github.com/elm-as/scholarly-erp"}'::jsonb,
+  '{"github": "https://github.com/elm-as/NerdsBattle", "apk": "https://github.com/elm-as/NerdsBattle/blob/main/nerdsbattle.apk", "docs": "https://github.com/elm-as/NerdsBattle_app"}'::jsonb,
+  true,
+  'Mobile',
+  'EdTech'
+),
+(
+  'lsfb-live',
+  'LSFB Live — Reconnaissance Langue des Signes',
+  'Data & AI',
+  'Pipeline temps réel de reconnaissance de la langue des signes par vision par ordinateur et estimation squelettique.',
+  'Système Python de vision par ordinateur exploitant la capture vidéo temps réel et l''extraction de points clés corporels pour traduire et classifier des séquences de langue des signes.',
+  'Operational',
+  '{"Python", "Computer Vision", "MediaPipe", "Real-Time"}',
+  '{"Langage": "Python", "Latence": "Temps Réel", "Domaine": "Accessibilité"}'::jsonb,
+  '{"Extraction de landmarks mains/visage/posture en flux continu", "Classification séquentielle optimisée pour webcam standard"}',
+  '{"/projects/lsfb-live.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/lsfb-live"}'::jsonb,
+  false,
+  'AI',
+  'Accessibility'
+),
+(
+  'escode',
+  'ESCode — Éditeur & Runtime Léger',
+  'System Architecture',
+  'Environnement de développement et d''exécution TypeScript haute vélocité orienté ergonomie clavier.',
+  'Outil développeur conçu en TypeScript pour offrir une édition de code réactive, un outillage modulaire et une exécution directe sans lourdeur.',
+  'Operational',
+  '{"TypeScript", "IDE", "Developer Tools"}',
+  '{"Langage": "TypeScript", "Empreinte": "Légère", "Focus": "Productivité"}'::jsonb,
+  '{"Architecture modulaire centrée sur le flux clavier", "Exécution et retour diagnostic immédiat"}',
+  '{"/projects/escode.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/ESCode"}'::jsonb,
+  false,
+  'System',
+  'Developer Tools'
+),
+(
+  'kiln',
+  'Kiln — Moteur 2D C++17 & Jeu Lueur',
+  'System Architecture',
+  'Moteur 2D natif écrit en C++17 (Win32 + OpenGL 3.3, zéro dépendance externe) accompagné du jeu Lueur.',
+  'Rendu matériel OpenGL 3.3 pur sur couche Win32 sans framework tiers. Kiln démontre la maîtrise bas-niveau de la boucle de jeu, des shaders et de la gestion mémoire manuelle.',
+  'In Progress',
+  '{"C++17", "OpenGL 3.3", "Win32", "Game Engine"}',
+  '{"Dépendances": "Zéro", "Rendu": "OpenGL 3.3", "Cible": "60 FPS Natif"}'::jsonb,
+  '{"Abstraction fenêtre/contexte Win32 écrite from scratch", "Pipeline de rendu 2D OpenGL 3.3 et démonstrateur Lueur"}',
+  '{"/projects/kiln.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/Kiln"}'::jsonb,
+  true,
+  'System',
+  'Graphics'
+),
+(
+  'klasnet',
+  'KlasNet — Plateforme Collaborative Académique',
+  'Production Systems',
+  'Réseau structuré par filières pour le partage de ressources, exercices et coordination étudiante.',
+  'Application web TypeScript conçue pour centraliser les supports de cours, structurer les promotions académiques et fluidifier la collaboration entre étudiants.',
+  'Operational',
+  '{"TypeScript", "EdTech", "Web Platform"}',
+  '{"Langage": "TypeScript", "Domaine": "Éducation", "Accès": "Web"}'::jsonb,
+  '{"Indexation par filière, niveau et matière", "Partage structuré de documents et annales"}',
+  '{"/projects/klasnet.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/KlasNet"}'::jsonb,
   false,
   'Web Application',
   'Education'
 ),
 (
-  'ghost-shard',
-  'Ghost Shard — Shamir Secret Vault',
-  'Security Concepts',
-  'Protocole de fragmentation cryptographique de Shamir GF(256) et stéganographie LSB.',
-  'Un laboratoire de sécurité explorant l''obfuscation stéganographique LSB et le partage de secret de Shamir sur corps fini GF(256) sans serveur central.',
+  'hydrogen',
+  'Hydrogen — Runtime & Systèmes Rust',
+  'System Architecture',
+  'Exploration systèmes et architecture bas-niveau haute performance développée en Rust.',
+  'Projet R&D consacré à la conception de briques systèmes déterministes en Rust, mettant l''accent sur la sûreté mémoire et l''isolation.',
   'In Progress',
-  '{"Cryptographie", "GF(256)", "Canvas API", "Zero-Trust"}',
-  '{"Corps": "GF(256)", "Noeud": "Stateless"}'::jsonb,
-  '{"Encodage LSB (Least Significant Bit) pour l''obfuscation", "Fragmentation par quorum de Shamir", "Exécution locale sans transit réseau"}',
-  '{}',
+  '{"Rust", "Systems", "Runtime"}',
+  '{"Langage": "Rust", "Sûreté": "Zero-UB", "Statut": "R&D Lab"}'::jsonb,
+  '{"Gestion mémoire déterministe sans garbage collector", "Architecture modulaire orientée faible latence"}',
+  '{"/projects/hydrogen.png"}',
   NULL,
-  '{"github": "https://github.com/elm-as/ghost-shard"}'::jsonb,
+  '{"github": "https://github.com/elm-as/Hydrogen"}'::jsonb,
   false,
   'System',
+  'Systems'
+),
+(
+  'gateshield',
+  'GateShield — Reverse-Proxy Défensif Go',
+  'Security Concepts',
+  'Reverse-proxy HTTP défensif avec rate-limiting Token Bucket, protection anti-Slowloris et télémétrie temps réel.',
+  'Passerelle réseau écrite en Go protégeant les services amont contre les rafales abusives et attaques par épuisement de connexions lentes, avec observabilité directe.',
+  'Operational',
+  '{"Go", "Reverse-Proxy", "Token Bucket", "Cybersecurity"}',
+  '{"Langage": "Go", "Algorithme": "Token Bucket", "Protection": "Anti-Slowloris"}'::jsonb,
+  '{"Limitation de débit par client via Token Bucket concurrent", "Timeouts stricts anti-Slowloris et télémétrie HTTP temps réel"}',
+  '{"/projects/gateshield.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/GateShield"}'::jsonb,
+  true,
+  'System',
   'Security'
+),
+(
+  'netsentinel',
+  'NetSentinel — Sonde Réseau & Z-Score Go',
+  'Security Concepts',
+  'Sonde passive d''analyse de flux TCP/IP et détection statistique d''anomalies réseau (Welford & Z-Score).',
+  'Outil d''inspection réseau en Go calculant en streaming la variance de Welford et les scores Z sur les paquets TCP/IP afin de signaler les dérives de trafic.',
+  'Operational',
+  '{"Go", "TCP/IP", "PCAP", "Anomaly Detection"}',
+  '{"Langage": "Go", "Méthode": "Welford + Z-Score", "Mode": "Sonde Passive"}'::jsonb,
+  '{"Calcul statistique incrémental en flux (algorithme de Welford)", "Détection d''anomalies TCP/IP sans signature statique figée"}',
+  '{"/projects/netsentinel.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/NetSentinel"}'::jsonb,
+  true,
+  'System',
+  'Security'
+),
+(
+  'statrag',
+  'StatRAG — Pipeline RAG Auditée PostgreSQL',
+  'Data & AI',
+  'Pipeline RAG PostgreSQL/pgvector sécurisée par RLS et évaluée par intervalles de confiance bootstrap.',
+  'Architecture de génération augmentée par récupération combinant isolation stricte par Row-Level Security PostgreSQL/pgvector et évaluation statistique rigoureuse.',
+  'Operational',
+  '{"Python", "PostgreSQL", "pgvector", "RLS", "Bootstrap"}',
+  '{"Vecteurs": "pgvector", "Sécurité": "PostgreSQL RLS", "Éval": "Bootstrap CI"}'::jsonb,
+  '{"Cloisonnement multi-tenant appliqué directement via PostgreSQL RLS", "Validation empirique des métriques RAG avec intervalles bootstrap"}',
+  '{"/projects/statrag.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/StatRAG"}'::jsonb,
+  true,
+  'AI',
+  'Data Science'
+),
+(
+  'elmasguard',
+  'ElmasGuard — Linter CLI Charte ELMAS.md',
+  'System Architecture',
+  'Gardien automatisé et linter CLI en Go vérifiant la conformité à la charte d''ingénierie ElmasCore.',
+  'Outil en ligne de commande conçu en Go pour auditer automatiquement la taille des fichiers, la complexité structurelle et les invariants définis dans ELMAS.md.',
+  'Operational',
+  '{"Go", "CLI", "Linter", "ELMAS.md"}',
+  '{"Langage": "Go", "Cible": "Charte ELMAS.md", "Exécution": "CLI Rapide"}'::jsonb,
+  '{"Audit statique des limites de lignes et règles d''architecture", "Intégration directe en pré-commit ou pipeline CI"}',
+  '{"/projects/elmasguard.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/elmasguard"}'::jsonb,
+  false,
+  'System',
+  'Developer Tools'
+),
+(
+  'datascience-hub',
+  'DataScience Hub — Recherche & ML Compétitif',
+  'Data & AI',
+  'Hub centralisant 5 systèmes d''analyse et de ML (Pneumonia ResNet-18, PCCF Kaggle, ISML, GCMDL, GGVCF).',
+  'Portail unifié regroupant les travaux de recherche appliquée et modélisation quantitative d''ElmasCore : diagnostic radiographique pédiatrique, détection de fraude bancaire, psychométrie sur 4 500 étudiants et dynamique de liquidité crypto sur 1 000 actifs.',
+  'Operational',
+  '{"Python", "PyTorch", "Grad-CAM", "Quantitative Research"}',
+  '{"Projets": "5 Études", "Imagerie": "ResNet-18", "Marchés": "1 000 Actifs"}'::jsonb,
+  '{"Pneumonia : diagnostic radiologique ResNet-18 & explicabilité Grad-CAM", "ISML & GCMDL : études empiriques 4 500 étudiants et 1 000 actifs crypto", "PCCF & GGVCF : détection de fraude Kaggle S6E11 et modélisation multi-pays"}',
+  '{"/projects/datascience-hub.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/DataScience"}'::jsonb,
+  true,
+  'AI',
+  'Data Science'
+),
+(
+  '4myheart',
+  '4myHeart — Simulations Physiques Génératives',
+  'Data & AI',
+  'Programmes courts génératifs et simulations physiques mathématiques au format 9:16 écrits en C et Python.',
+  'Collection d''expériences visuelles et mathématiques mêlant physique numérique, rendu Pygame et calcul C haute fréquence.',
+  'In Progress',
+  '{"Python", "C", "Physics Simulation", "Generative Art"}',
+  '{"Langages": "Python + C", "Format": "9:16", "Étoiles": "2 GitHub"}'::jsonb,
+  '{"Simulations physiques et géométrie générative temps réel", "Modules critiques accélérés en C couplés à Python/Pygame"}',
+  '{"/projects/4myheart.png"}',
+  NULL,
+  '{"github": "https://github.com/elm-as/4myHeart"}'::jsonb,
+  false,
+  'System',
+  'Creative Coding'
+),
+(
+  'dayana-os',
+  'ElmasCore — DayanaOS Web',
+  'System Architecture',
+  'Station de travail interactive macOS-inspired et vitrine officielle d''Elmas Core (React 19, TypeScript, Tailwind v4, Supabase).',
+  'Interface bureau unifiée d''Elmas Core exposant le registre système, les laboratoires locaux (Shamir GF(256), Vector Kernel, Stegano LSB), le terminal interactif et la console SysAdmin RBAC.',
+  'Operational',
+  '{"React 19", "TypeScript", "Tailwind v4", "Supabase"}',
+  '{"Port": "3000", "Charte": "ELMAS.md", "Cible": "elmas.solutions"}'::jsonb,
+  '{"Environnement multi-fenêtres avec Dock, barre de menus et raccourcis", "Synchronisation hybride GitHub elm-as et base PostgreSQL Supabase"}',
+  '{"/projects/dayana-os.png"}',
+  NULL,
+  '{"website": "https://elmas.solutions", "github": "https://github.com/elm-as/ElmasCore"}'::jsonb,
+  true,
+  'System',
+  'Enterprise'
 )
 ON CONFLICT (slug) DO UPDATE SET
   title = EXCLUDED.title,
@@ -303,7 +472,12 @@ ON CONFLICT (slug) DO UPDATE SET
   tags = EXCLUDED.tags,
   stats = EXCLUDED.stats,
   features = EXCLUDED.features,
-  logo_url = NULL;
+  screenshots = EXCLUDED.screenshots,
+  logo_url = NULL,
+  links = EXCLUDED.links,
+  is_new = EXCLUDED.is_new,
+  type = EXCLUDED.type,
+  domain = EXCLUDED.domain;
 
 -- 13. Insertion des membres du Collectif Elmas Core
 INSERT INTO team_members (name, role, bio, avatar_url, skills, github_url, linkedin_url, order_index)

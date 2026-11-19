@@ -1,8 +1,21 @@
 import React, { useState } from 'react';
 import { Plus, Trash2, Edit3, Save, X, Check, Folder } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
-import { OsProject, OsTeamMember } from '../desktop/osDataTypes';
-import { AdminRole, ROLE_DEFINITIONS, recordAuditLog } from './admin-types';
+import type { OsProject } from '../../domains/projects/project-types';
+import type { OsTeamMember } from '../../domains/team/team-types';
+import {
+  EMPTY_PROJECT_FORM,
+  ROLE_DEFINITIONS,
+  type AdminRole,
+  type ProjectFormState,
+} from '../../domains/admin/admin-types';
+import {
+  createProjectSlug,
+  mapProjectToFormState,
+} from '../../domains/admin/admin-mappers';
+import {
+  deleteAdminProject,
+  saveAdminProject,
+} from '../../domains/admin/admin-service';
 import { soundFx } from '../../lib/soundFx';
 
 interface AdminProjectsTabProps {
@@ -10,48 +23,6 @@ interface AdminProjectsTabProps {
   projects: OsProject[];
   teamMembers: OsTeamMember[];
   onRefresh: () => void;
-}
-
-interface ProjectFormState {
-  id?: string;
-  title: string;
-  slug: string;
-  category: string;
-  short_desc: string;
-  full_desc: string;
-  status: string;
-  type: string;
-  domain: string;
-  tagsInput: string;
-  featuresInput: string;
-  githubUrl: string;
-  demoUrl: string;
-  selectedMemberIds: string[];
-}
-
-const EMPTY_FORM: ProjectFormState = {
-  title: '',
-  slug: '',
-  category: 'Production Systems',
-  short_desc: '',
-  full_desc: '',
-  status: 'Operational',
-  type: 'System',
-  domain: 'Enterprise',
-  tagsInput: 'Rust, React, Supabase',
-  featuresInput: '',
-  githubUrl: '',
-  demoUrl: '',
-  selectedMemberIds: [],
-};
-
-function createSlug(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
 }
 
 export default function AdminProjectsTab({
@@ -68,29 +39,14 @@ export default function AdminProjectsTab({
   const handleStartCreate = () => {
     soundFx.playClick();
     setEditing({
-      ...EMPTY_FORM,
+      ...EMPTY_PROJECT_FORM,
       selectedMemberIds: teamMembers[0] ? [teamMembers[0].id] : [],
     });
   };
 
   const handleStartEdit = (project: OsProject) => {
     soundFx.playClick();
-    setEditing({
-      id: project.id,
-      title: project.title,
-      slug: project.slug || createSlug(project.title),
-      category: project.category || 'Production Systems',
-      short_desc: project.short_desc || '',
-      full_desc: project.full_desc || project.short_desc || '',
-      status: project.status || 'Operational',
-      type: project.type || 'System',
-      domain: project.domain || 'Enterprise',
-      tagsInput: (project.tags || []).join(', '),
-      featuresInput: (project.features || []).join('\n'),
-      githubUrl: project.links?.github || '',
-      demoUrl: project.links?.demo || project.links?.website || '',
-      selectedMemberIds: (project.members || []).map((m) => m.id),
-    });
+    setEditing(mapProjectToFormState(project));
   };
 
   const handleToggleMember = (memberId: string) => {
@@ -109,84 +65,29 @@ export default function AdminProjectsTab({
     setSaving(true);
     setFeedback(null);
 
-    const slug = editing.slug.trim() || createSlug(editing.title);
-    const tags = editing.tagsInput
-      .split(',')
-      .map((t) => t.trim())
-      .filter(Boolean);
-    const features = editing.featuresInput
-      .split('\n')
-      .map((f) => f.trim())
-      .filter(Boolean);
+    const result = await saveAdminProject({ role, form: editing });
+    setSaving(false);
 
-    const links: Record<string, string> = {};
-    if (editing.githubUrl.trim()) links.github = editing.githubUrl.trim();
-    if (editing.demoUrl.trim()) links.demo = editing.demoUrl.trim();
-
-    const payload = {
-      title: editing.title.trim(),
-      slug,
-      category: editing.category,
-      short_desc: editing.short_desc.trim(),
-      full_desc: editing.full_desc.trim() || editing.short_desc.trim(),
-      status: editing.status,
-      type: editing.type,
-      domain: editing.domain,
-      tags,
-      features,
-      links,
-      logo_url: null,
-    };
-
-    try {
-      let projectId = editing.id;
-      if (projectId && !projectId.startsWith('dayana-') && projectId.length > 20) {
-        const { error } = await supabase.from('projects').update(payload).eq('id', projectId);
-        if (error) throw error;
-        await recordAuditLog(role, 'UPDATE_PROJECT', `Mise à jour du projet ${payload.title}`);
-      } else {
-        const { data, error } = await supabase
-          .from('projects')
-          .upsert([payload], { onConflict: 'slug' })
-          .select('id')
-          .single();
-        if (error) throw error;
-        projectId = data?.id;
-        await recordAuditLog(role, 'CREATE_PROJECT', `Création du projet ${payload.title}`);
-      }
-
-      if (projectId && editing.selectedMemberIds.length > 0) {
-        await supabase.from('project_members').delete().eq('project_id', projectId);
-        const relations = editing.selectedMemberIds
-          .filter((mid) => mid.length > 20)
-          .map((member_id) => ({ project_id: projectId, member_id }));
-        if (relations.length > 0) {
-          await supabase.from('project_members').insert(relations);
-        }
-      }
-
-      soundFx.playUnlock();
-      setEditing(null);
-      setFeedback('Système enregistré avec succès.');
-      onRefresh();
-    } catch (err: any) {
-      setFeedback(`Erreur Supabase : ${err?.message || 'Vérifiez la migration SQL.'}`);
-    } finally {
-      setSaving(false);
+    if (!result.ok) {
+      setFeedback(`Erreur Supabase : ${result.error || 'Vérifiez la migration SQL.'}`);
+      return;
     }
+
+    soundFx.playUnlock();
+    setEditing(null);
+    setFeedback('Système enregistré avec succès.');
+    onRefresh();
   };
 
   const handleDelete = async (project: OsProject) => {
     if (!perms.canDelete) return;
     soundFx.playClick();
-    try {
-      const { error } = await supabase.from('projects').delete().eq('id', project.id);
-      if (error) throw error;
-      await recordAuditLog(role, 'DELETE_PROJECT', `Suppression de ${project.title}`);
-      onRefresh();
-    } catch (err: any) {
-      setFeedback(`Suppression impossible : ${err?.message}`);
+    const result = await deleteAdminProject({ role, project });
+    if (!result.ok) {
+      setFeedback(`Suppression impossible : ${result.error}`);
+      return;
     }
+    onRefresh();
   };
 
   return (
@@ -240,7 +141,7 @@ export default function AdminProjectsTab({
                 setEditing({
                   ...editing,
                   title: e.target.value,
-                  slug: editing.id ? editing.slug : createSlug(e.target.value),
+                  slug: editing.id ? editing.slug : createProjectSlug(e.target.value),
                 })
               }
               placeholder="Titre du système *"
@@ -422,4 +323,3 @@ export default function AdminProjectsTab({
     </div>
   );
 }
-

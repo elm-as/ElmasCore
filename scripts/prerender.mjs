@@ -18,16 +18,23 @@ const template = fs.readFileSync(templatePath, 'utf-8');
 const routes = [
   {
     route: '',
-    title: 'Elmas Core — Collectif IT & Data | Systèmes & Jeux',
-    description: "Collectif d'élite de Développeurs, Ingénieurs Data et Créatifs. Nous bâtissons les logiciels, architectures cloud et jeux vidéo de demain.",
-    keywords: "Elmas Core, portfolio, développeur, architecte logiciel, IA, ingénieur data, jeux vidéo, 3D, Flutter, React, Supabase, Côte d'Ivoire",
+    title: 'Elmas Tresor Oulobo — ElmasCore | Systèmes, Data Science & Ingénierie Créative',
+    description: "Portfolio d'Elmas Tresor Oulobo et du studio ElmasCore : architectures systèmes, 11 systèmes Data Science souverains, moteurs 2D/3D et applications en production.",
+    keywords: "ElmasCore, Elmas Tresor Oulobo, portfolio, architecte logiciel, Data Science, WebGL, Rust, Tauri, Flutter, React, Côte d'Ivoire",
     url: 'https://elmas.solutions/',
+  },
+  {
+    route: 'datascience',
+    title: 'DataScience Hub (11 Systèmes) — ElmasCore',
+    description: "Onze dépôts autonomes de Data Science, économétrie causale, imagerie médicale et ML compétitif.",
+    keywords: "Data Science, Kaggle, LightGBM, PyTorch, Causal ML, Survival Analysis, ElmasCore",
+    url: 'https://elmas.solutions/datascience',
   },
   {
     route: 'projects',
     title: 'Projets & Réalisations — Elmas Core',
     description: "Découvrez l'ensemble des systèmes d'exploitation, applications et laboratoires R&D développés par le collectif Elmas Core.",
-    keywords: "Projets IT, DayanaOS, Daloa Market, Daloa Delivery, DataSci OS, Ghost Shard, Applications web, Systèmes distribués",
+    keywords: "Projets IT, OpenStats, DM & DD, NerdsBattle, DaloaMarket, DaloaDelivery, StatRAG, GateShield, Applications web, Systèmes distribués",
     url: 'https://elmas.solutions/projects',
   },
   {
@@ -41,7 +48,7 @@ const routes = [
     route: 'team',
     title: "L'Équipe & Les Membres — Elmas Core",
     description: 'Découvrez les ingénieurs data, développeurs fullstack, architectes sécurité et créatifs formant le collectif Elmas Core.',
-    keywords: "Équipe Elmas Core, Elmas Tresor, Développeurs, Ingénieurs Data, Architecte logiciel, Créatifs IT",
+    keywords: "Équipe Elmas Core, Elmas Tresor Oulobo, Développeurs, Ingénieurs Data, Architecte logiciel, Créatifs IT",
     url: 'https://elmas.solutions/team',
   },
   {

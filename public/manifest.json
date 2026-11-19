@@ -4,8 +4,8 @@
   "description": "Collectif de Développeurs, Ingénieurs Data et Créatifs pour bâtir les systèmes et jeux de demain.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0014",
-  "theme_color": "#0A0014",
+  "background_color": "#09090C",
+  "theme_color": "#E8552E",
   "lang": "fr-FR",
   "icons": [
     {

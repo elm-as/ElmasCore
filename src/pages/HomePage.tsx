@@ -1,112 +1,135 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import type { GitHubSnapshot } from '../domains/github/github-types';
 import { navigateWithTransition } from '../domains/portfolio/motion/view-transition';
-import HeroStage from '../domains/portfolio/sections/HeroStage';
-import KineticMarquee from '../domains/portfolio/sections/KineticMarquee';
+import {
+  SoftwareBrandLogo,
+  type SoftwareLogoId,
+} from '../domains/portfolio/sections/SoftwareBrandLogos';
 import { getOrganizationSchema, getWebSiteSchema } from '../domains/seo/seo-schemas';
 import { useSeo } from '../domains/seo/use-seo';
 
 interface HomePageProps {
   totalProjects: number;
   totalStars: number;
+  githubSnapshot: GitHubSnapshot;
 }
 
-const CHAPTER_LINKS = [
-  {
-    path: '/projects',
-    code: '01',
-    title: 'Systèmes & Produits',
-    desc: 'OpenStats, DaloaMarket & Delivery, NerdsBattle, moteur C++17 Kiln et sécurité Go/Rust.',
-  },
-  {
-    path: '/datascience',
-    code: '02',
-    title: 'DataScience Hub (11 dépôts)',
-    desc: 'Monographies Kaggle, économétrie causale, imagerie ResNet-18, survie NASA et ROI bancaire.',
-  },
-  {
-    path: '/studio',
-    code: '03',
-    title: 'Studio & Manifeste',
-    desc: 'Pôles techniques, membres associés, charte ELMAS.md et candidatures.',
-  },
-  {
-    path: '/contact',
-    code: '04',
-    title: 'Contact & Livre d’or',
-    desc: 'Échanger autour d’une architecture critique ou laisser une note dans le registre Supabase.',
-  },
-] as const;
+const HERO_LOGOS: Array<{ id: SoftwareLogoId; label: string }> = [
+  { id: 'excel', label: 'Excel' },
+  { id: 'powerbi', label: 'Power BI' },
+  { id: 'stata', label: 'Stata' },
+  { id: 'eviews', label: 'EViews' },
+  { id: 'r-studio', label: 'R' },
+  { id: 'python', label: 'Python' },
+  { id: 'typescript', label: 'TypeScript' },
+  { id: 'postgres', label: 'PostgreSQL' },
+  { id: 'supabase', label: 'Supabase' },
+  { id: 'rust', label: 'Rust' },
+  { id: 'go', label: 'Go' },
+  { id: 'flutter', label: 'Flutter' },
+];
 
 /**
- * Concise editorial landing tab: 3D liquid-chrome WebGL hero, kinetic ribbon, and chapter gateway.
+ * Pure, airy sheer-glass centerpiece leaving the animated 3D sunset meadow wide open.
  */
-export default function HomePage({ totalProjects, totalStars }: HomePageProps) {
+export default function HomePage({
+  totalProjects,
+  githubSnapshot,
+}: HomePageProps) {
   const navigate = useNavigate();
 
   useSeo({
     title: 'Elmas Tresor Oulobo — ElmasCore | Systèmes, Data Science & Ingénierie Créative',
     description:
-      'Portfolio multi-onglets d’Elmas Tresor Oulobo et du studio ElmasCore : systèmes souverains, 11 dépôts Data Science et moteurs 2D/3D.',
-    keywords: ['ElmasCore', 'Elmas Tresor Oulobo', 'Portfolio', 'Data Science', 'Rust', 'C++', 'WebGL'],
+      'Portfolio d’Elmas Tresor Oulobo et du studio ElmasCore : architectures systèmes, Data Science (Excel, Power BI, Stata, EViews, Python) et moteurs natifs.',
+    keywords: [
+      'ElmasCore',
+      'Elmas Tresor Oulobo',
+      'Data Science',
+      'Excel',
+      'Power BI',
+      'Stata',
+      'EViews',
+      'Python',
+      'Rust',
+    ],
     jsonLd: [getOrganizationSchema(), getWebSiteSchema()],
   });
 
-  const openTab = (path: string) => {
+  const openRoute = (path: string) => {
     navigateWithTransition(() => navigate(path), 'portfolio-main');
   };
 
+  const publicRepos = githubSnapshot.profile.publicRepos || 54;
+
   return (
-    <>
-      <HeroStage
-        totalProjects={totalProjects}
-        totalStars={totalStars}
-        onExploreWork={() => openTab('/projects')}
-      />
+    <section className="meadow-enter meadow-panel w-full max-w-[540px] p-6 sm:p-8 text-center space-y-4">
+      <h1
+        className="font-editorial text-[#FAF6EE] leading-[0.96]"
+        style={{ fontSize: 'clamp(2.4rem, 5vw, 3.8rem)' }}
+      >
+        Elmas Tresor Oulobo
+      </h1>
 
-      <KineticMarquee />
+      <p className="text-xs sm:text-sm text-[#FAF6EE]/82 leading-relaxed max-w-[40ch] mx-auto">
+        Ingénierie logicielle, systèmes natifs et modélisation statistique.
+      </p>
 
-      <section className="py-20 px-5 sm:px-8 md:px-12 bg-[#F5F4F0] border-b border-[#0A0A0D]/12">
-        <div className="max-w-[1440px] mx-auto">
-          <div className="flex items-end justify-between pb-8 border-b border-[#0A0A0D]/12">
-            <h2 className="font-editorial text-4xl md:text-5xl text-[#0A0A0D]">
-              Explorer par <em className="italic text-[#0A0A0D]/68">chapitre</em>
-            </h2>
-            <span className="font-mono text-xs text-[#71717A]">4 sections dédiées</span>
-          </div>
+      <div className="flex items-center justify-center gap-3.5 font-mono text-[11px] text-[#FAF6EE]/70 tabular-nums pt-0.5">
+        <span>{totalProjects} projets</span>
+        <span aria-hidden="true">·</span>
+        <span>15 études Data</span>
+        <span aria-hidden="true">·</span>
+        <a
+          href="https://github.com/elm-as"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#FAF6EE]/90 hover:text-[#FBBF24] transition-colors"
+        >
+          {publicRepos} dépôts GitHub
+        </a>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#0A0A0D]/12 border-x border-b border-[#0A0A0D]/12">
-            {CHAPTER_LINKS.map((item) => (
-              <button
-                key={item.path}
-                type="button"
-                onClick={() => openTab(item.path)}
-                data-cursor="expand"
-                className="group bg-[#FFFFFF] p-8 md:p-10 text-left flex flex-col justify-between gap-8 hover:bg-[#0A0A0D] hover:text-[#F5F4F0] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0A0A0D]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#71717A] group-hover:text-[#A1A1AA] tabular-nums">
-                    {item.code}
-                  </span>
-                  <ArrowUpRight
-                    className="w-5 h-5 text-[#71717A] group-hover:text-[#F5F4F0] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div>
-                  <h3 className="font-editorial text-3xl md:text-4xl text-[#0A0A0D] group-hover:text-[#F5F4F0]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-[#52525B] group-hover:text-[#A1A1AA] leading-relaxed max-w-[46ch]">
-                    {item.desc}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+      {/* Minimalist Official Brand Logos Row (No nested box, no clutter) */}
+      <div className="pt-1 pb-0.5 flex flex-wrap items-center justify-center gap-3.5">
+        {HERO_LOGOS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => openRoute('/skills')}
+            title={item.label}
+            aria-label={item.label}
+            className="opacity-85 hover:opacity-100 hover:scale-110 transition-all cursor-pointer"
+          >
+            <SoftwareBrandLogo id={item.id} className="w-5 h-5" />
+          </button>
+        ))}
+      </div>
+
+      <div className="flex items-center justify-center gap-2.5 pt-1.5">
+        <button
+          type="button"
+          onClick={() => openRoute('/projects')}
+          className="px-4 py-2 rounded-full bg-[#FAF6EE] text-[#120E14] text-xs font-semibold hover:bg-[#FBBF24] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FBBF24]"
+        >
+          Projets
+        </button>
+        <button
+          type="button"
+          onClick={() => openRoute('/datascience')}
+          className="px-4 py-2 rounded-full meadow-input text-xs font-medium text-[#FAF6EE] hover:border-[#FAF6EE]/50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FBBF24]"
+        >
+          Data Science
+        </button>
+        <button
+          type="button"
+          onClick={() => openRoute('/skills')}
+          className="px-4 py-2 rounded-full meadow-input text-xs font-medium text-[#FAF6EE] hover:border-[#FAF6EE]/50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FBBF24]"
+        >
+          Skills
+        </button>
+      </div>
+    </section>
   );
 }

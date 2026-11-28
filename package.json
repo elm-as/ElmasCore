@@ -17,13 +17,15 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.105.4",
     "@tailwindcss/vite": "^4.1.14",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^5.0.4",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "netlify-cli": "^27.20.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "react-router-dom": "^7.15.0"
+    "react-router-dom": "^7.15.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

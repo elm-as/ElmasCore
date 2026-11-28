@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { navigateWithTransition } from '../domains/portfolio/motion/view-transition';
-import FeaturedFlagships from '../domains/portfolio/sections/FeaturedFlagships';
 import ProjectArchiveIndex from '../domains/portfolio/sections/ProjectArchiveIndex';
 import ProjectCaseStudyModal from '../domains/portfolio/sections/ProjectCaseStudyModal';
 import type { OsProject } from '../domains/projects/project-types';
@@ -12,7 +11,7 @@ interface ProjectsPageProps {
 }
 
 /**
- * Dedicated Systems & Works tab combining flagship gallery, interactive archive, and case-study modal.
+ * Balanced Systems & Works tab combining flagship spotlight, filterable catalogue, and case-study modal.
  */
 export default function ProjectsPage({ projects }: ProjectsPageProps) {
   const { id: routeSlug } = useParams<{ id?: string }>();
@@ -22,7 +21,7 @@ export default function ProjectsPage({ projects }: ProjectsPageProps) {
   useSeo({
     title: 'Systèmes & Travaux — ElmasCore',
     description:
-      'Travaux choisis et archive complète des systèmes logiciels, moteurs 2D/3D et architectures de sécurité ElmasCore.',
+      'Sélection des systèmes logiciels, moteurs natifs et architectures ElmasCore.',
     keywords: ['Projets ElmasCore', 'OpenStats', 'DaloaMarket', 'NerdsBattle', 'Kiln', 'GateShield'],
   });
 
@@ -43,15 +42,14 @@ export default function ProjectsPage({ projects }: ProjectsPageProps) {
   const handleCloseProject = () => {
     setActiveProject(null);
     if (routeSlug) {
-      navigateWithTransition(() => navigate('/projects'));
+      navigateWithTransition(() => navigate('/projects'), 'portfolio-main');
     }
   };
 
   return (
-    <div>
-      <FeaturedFlagships projects={projects} onSelectProject={handleOpenProject} />
+    <>
       <ProjectArchiveIndex projects={projects} onSelectProject={handleOpenProject} />
       <ProjectCaseStudyModal project={activeProject} onClose={handleCloseProject} />
-    </div>
+    </>
   );
 }

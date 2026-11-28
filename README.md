@@ -1,19 +1,18 @@
-# Elmas Core — DayanaOS Web
+# ElmasCore — Portfolio & Registre des Systèmes
 
-> Station de travail interactive macOS-inspired et registre officiel des systèmes, recherches Data/IA et productions du collectif **Elmas Core**.
+> Vitrine officielle d'**Elmas Tresor Oulobo** et du studio **ElmasCore**, construite autour d'un monde 3D voxel temps réel (`Still Sunset Meadow` & scènes atmosphériques automatiques) et de panneaux minimalistes en verre dépoli.
 
-**Stack :** React 19 · TypeScript · Tailwind CSS v4 · Motion (`motion/react`) · Lucide · Supabase · Vite 6
+**Stack :** React 19 · TypeScript · Three.js (WebGL Voxel Shaders) · Tailwind CSS v4 · React Router 7 · Supabase (PostgreSQL + Auth) · Vite 6
 
 ---
 
-## Aperçu
+## Aperçu & Décisions d'architecture
 
-**DayanaOS Web** est l'interface bureau officielle d'Elmas Core. Elle regroupe dans un environnement multi-fenêtres le registre des projets réels issus de [`github.com/elm-as`](https://github.com/elm-as), les laboratoires locaux (`Shamir GF(256)`, `Vector Kernel`, `Stegano LSB`), les moteurs 3D/systèmes, le terminal interactif et la console SysAdmin RBAC.
-
-- 🌐 **Site live :** [elmas.solutions](https://elmas.solutions)
-- 🐙 **GitHub officiel :** [github.com/elm-as](https://github.com/elm-as)
-- 📜 **Charte d'ingénierie :** [`ELMAS.md`](./ELMAS.md) (organisation par domaine métier, <= 350 lignes/fichier, <= 3 paramètres/fonction, gestion explicite des erreurs, `tabular-nums`)
-- 🗄️ **Backend & Migration :** Supabase PostgreSQL + RLS via [`supabase_migration.sql`](./supabase_migration.sql)
+- **Monde 3D atmosphérique automatique (`src/domains/portfolio/scenes/`) :** moteur Three.js léger (`instanced voxel flora`, shaders GLSL de vent et de ciel, soleil couchant en blocs, nuages dérivants). La scène évolue automatiquement selon l'onglet actif et l'heure locale (`Still Sunset Meadow`, `Aetherglint Dusk`, `Glimmer Vale`, `Golden Cloud Sky`, `Moonpetal Meadow`), sans boutons de contrôle superflus.
+- **Interface épurée en verre léger (`src/domains/portfolio/sections/`) :** coque plein écran `100svh` sans défilement externe, panneaux translucides compacts alignés à gauche pour laisser respirer l'horizon, et horloge temps réel `HH:MM:SS` (`tabular-nums`) + date en anglais (`SkyClockHud`) dans le ciel supérieur droit.
+- **Catalogue unifié :** synchronisation des dépôts publics [`github.com/elm-as`](https://github.com/elm-as) et index dédié aux **15 systèmes souverains de Data Science** ([`elm-as/DataScience`](https://github.com/elm-as/DataScience), `1,48M+` observations auditées).
+- **Portail d'administration verrouillé (`/sys-portal-admin`) :** aucun lien public exposé dans l'interface ; accès strictement protégé par `Supabase Auth` (`getSession` / `signInWithPassword`).
+- **Charte d'ingénierie :** [`ELMAS.md`](./ELMAS.md) (`<= 350` lignes/fichier, `<= 3` paramètres/fonction, `<= 3` niveaux d'indentation, organisation par domaine métier, `tabular-nums`).
 
 ---
 
@@ -27,14 +26,11 @@ npm install
 
 # 2. Copier les variables d'environnement
 cp .env.example .env.local
-# Optionnel : remplir VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY
-# Sans variables Supabase, DayanaOS fonctionne proprement sur le catalogue curé local.
+# Optionnel : renseigner VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY
 
-# 3. Lancer le serveur de développement
+# 3. Démarrer le serveur de développement (http://localhost:3000)
 npm run dev
 ```
-
-L'application est accessible sur **`http://localhost:3000`**.
 
 ---
 
@@ -45,55 +41,38 @@ L'application est accessible sur **`http://localhost:3000`**.
 | `npm run dev` | Démarre Vite sur `http://localhost:3000` (`--host=0.0.0.0`) |
 | `npm run lint` | Vérification statique TypeScript (`tsc --noEmit`) |
 | `npm run gen:og` | Génère `public/og-default.png` depuis `public/og-source.svg` (`@resvg/resvg-js`) |
-| `npm run build` | Exécute `prebuild` (`gen:og`), `vite build` et `scripts/prerender.mjs` |
-| `npm run preview` | Prévisualise le bundle `dist/` en local |
+| `npm run build` | Exécute `gen:og`, `vite build` (chunking `three` / `supabase`) et `scripts/prerender.mjs` |
+| `npm run preview` | Prévisualise le bundle de production `dist/` |
 | `npm run sync:github` | Met à jour `src/domains/github/elm-as-snapshot.json` depuis l'API GitHub `elm-as` |
 
 ---
 
-## Intégration GitHub `elm-as` & Sécurité
-
-- **Côté navigateur (`src/domains/github/github-elmas-service.ts`) :** interroge l'API REST publique sans authentification (`https://api.github.com/users/elm-as` et `/repos?per_page=100&sort=updated`) avec un cache local TTL de 30 minutes et un repli déterministe sur `src/domains/github/elm-as-snapshot.json`.
-- **Côté Node (`scripts/sync-github.mjs`) :** lit optionnellement `process.env.GITHUB_TOKEN` (jamais préfixé par `VITE_`, jamais embarqué dans `src/` ni dans `dist/`) pour rafraîchir le snapshot local sans limite de quota.
-
----
-
-## Architecture (`src/domains/`)
+## Architecture (`src/`)
 
 ```text
-ElmasCore/
-├── ELMAS.md                          # Charte d'ingénierie non négociable
-├── supabase_migration.sql            # Schéma SQL, purge des placeholders & seed curé
-├── scripts/
-│   ├── generate-og.mjs               # Génération image OpenGraph
-│   ├── prerender.mjs                 # Prerendering statique des routes
-│   └── sync-github.mjs               # Synchronisation snapshot elm-as (Node-only)
-└── src/
-    ├── App.tsx                       # Routeur SPA -> <Home initialApp="..." />
-    ├── index.css                     # Tokens Tailwind v4 & utilitaires
-    ├── lib/
-    │   ├── supabase.ts               # Client Supabase + isSupabaseConfigured()
-    │   ├── soundFx.ts                # Synthétiseur Web Audio API procédural
-    │   └── theme.ts                  # Gestion du thème
-    ├── pages/
-    │   └── Home.tsx                  # Orchestrateur léger DayanaOS
-    ├── domains/
-    │   ├── branding/                 # ElmasLogo
-    │   ├── github/                   # github-types, github-elmas-service, elm-as-snapshot.json
-    │   ├── projects/                 # project-types, curated-*, projects-service, project-links
-    │   ├── team/                     # team-types, team-service
-    │   ├── guestbook/                # guestbook-service
-    │   ├── admin/                    # admin-types, admin-service
-    │   └── seo/                      # seo-schemas, use-seo
-    └── components/
-        ├── desktop/                  # Shell macOS (MenuBar, Dock, Window, Shortcuts, fenêtres)
-        ├── admin/                    # Onglets console SysAdmin RBAC
-        └── layout/                   # CustomCursor
+src/
+├── App.tsx                             # Routes publiques + /sys-portal-admin (lazy + Supabase Auth)
+├── index.css                           # Système de design verre dépoli (.meadow-panel) & Tailwind v4
+├── pages/                              # HomePage, ProjectsPage, DataSciencePage, StudioPage, ContactPage, AdminPortalPage
+├── domains/
+│   ├── portfolio/
+│   │   ├── scenes/                     # StillSunsetMeadowStage, engine Three.js voxel & presets auto
+│   │   ├── sections/                   # PortfolioLayout, PortfolioNav, SkyClockHud, vues épurées
+│   │   ├── motion/                     # IntroCurtain & View Transitions API
+│   │   └── data/                       # Registre unifié + 15 systèmes Data Science
+│   ├── projects/                       # Modèles, catalogue curé et service Supabase
+│   ├── github/                         # Client API REST elm-as + snapshot de repli
+│   ├── team/                           # Pôles techniques & formulaire de candidature
+│   ├── guestbook/                      # Livre d'or
+│   ├── admin/                          # Console SysAdmin privée
+│   ├── branding/                       # ElmasLogo
+│   └── seo/                            # Métadonnées dynamiques & JSON-LD
+└── lib/                                # Client Supabase & effets sonores Web Audio
 ```
 
 ---
 
-## Déploiement & Base de données
+## Contribuer
 
-1. Exécuter [`supabase_migration.sql`](./supabase_migration.sql) dans l'éditeur SQL Supabase pour initialiser les tables, nettoyer les anciens slugs placeholders et synchroniser le catalogue curé `elm-as`.
-2. Lancer `npm run lint && npm run build` pour produire `dist/` (prêt pour Netlify via `netlify.toml`).
+1. Lire et respecter intégralement [`ELMAS.md`](./ELMAS.md) avant toute modification.
+2. Vérifier `npm run lint` et `npm run build` avant tout commit ou déploiement Netlify (`netlify.toml`).

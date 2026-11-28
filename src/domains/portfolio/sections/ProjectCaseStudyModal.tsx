@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Download, ExternalLink, Github, Globe, X } from 'lucide-react';
+import { Download, Github, Globe, X } from 'lucide-react';
 import type { OsProject } from '../../projects/project-types';
 
 interface ProjectCaseStudyModalProps {
@@ -9,7 +9,6 @@ interface ProjectCaseStudyModalProps {
 
 function setupLightDismissFallback(dialog: HTMLDialogElement): () => void {
   if ('closedBy' in HTMLDialogElement.prototype) return () => {};
-
   const isOutside = (e: PointerEvent) => {
     const r = dialog.getBoundingClientRect();
     return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
@@ -30,7 +29,7 @@ function setupLightDismissFallback(dialog: HTMLDialogElement): () => void {
 }
 
 /**
- * Light architectural native <dialog> top-layer modal rendering a project's full case study.
+ * Clean, minimal sheer-glass <dialog> summary for a selected project.
  */
 export default function ProjectCaseStudyModal({
   project,
@@ -41,12 +40,8 @@ export default function ProjectCaseStudyModal({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-
-    if (project && !dialog.open) {
-      dialog.showModal();
-    } else if (!project && dialog.open) {
-      dialog.close();
-    }
+    if (project && !dialog.open) dialog.showModal();
+    else if (!project && dialog.open) dialog.close();
   }, [project]);
 
   useEffect(() => {
@@ -56,14 +51,11 @@ export default function ProjectCaseStudyModal({
   }, []);
 
   const handleClose = () => {
-    if (dialogRef.current) {
-      dialogRef.current.returnValue = '';
-    }
+    if (dialogRef.current) dialogRef.current.returnValue = '';
     onClose();
   };
 
   const links = project?.links ?? {};
-  const stats = Object.entries(project?.stats ?? {});
 
   return (
     <dialog
@@ -71,20 +63,20 @@ export default function ProjectCaseStudyModal({
       aria-labelledby="case-study-title"
       onClose={handleClose}
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="portfolio-dialog m-auto w-[min(94vw,960px)] max-h-[90dvh] overflow-y-auto bg-[#FFFFFF] border border-[#0A0A0D]/18 text-[#0A0A0D] shadow-2xl"
+      className="portfolio-dialog meadow-panel meadow-scroll m-auto w-[min(90vw,500px)] max-h-[82dvh] overflow-y-auto text-[#FAF6EE]"
     >
       {project && (
-        <div className="p-5 sm:p-6 md:p-9 space-y-6">
-          <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#0A0A0D]/12">
+        <div className="p-5 sm:p-6 space-y-4">
+          <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="font-mono text-xs text-[#71717A]">
-                {project.domain || project.category} · {project.status}
-              </p>
+              <span className="font-mono text-[11px] text-[#FAF6EE]/60">
+                {project.tags.slice(0, 3).join(' · ')}
+              </span>
               <h2
                 id="case-study-title"
-                className="font-editorial text-3xl md:text-5xl text-[#0A0A0D] mt-2 leading-none"
+                className="font-editorial text-2xl sm:text-3xl text-[#FAF6EE] mt-0.5 leading-tight"
               >
-                {project.title}
+                {project.title.split('—')[0].trim()}
               </h2>
             </div>
 
@@ -92,87 +84,28 @@ export default function ProjectCaseStudyModal({
               <button
                 type="submit"
                 autoFocus
-                aria-label="Fermer l’étude de cas"
-                className="p-2.5 border border-[#0A0A0D]/20 text-[#52525B] hover:bg-[#0A0A0D] hover:text-[#F5F4F0] transition-colors cursor-pointer"
+                aria-label="Fermer"
+                className="p-1.5 rounded-full meadow-input text-[#FAF6EE]/80 hover:text-[#FAF6EE] cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </form>
           </div>
 
-          {(project.preview_image || project.screenshots?.[0]) && (
-            <div className="overflow-hidden border border-[#0A0A0D]/12 aspect-[1200/630] bg-[#0C0C10]">
-              <img
-                src={project.preview_image || project.screenshots?.[0]}
-                alt={project.title}
-                className="w-full h-full object-contain"
-              />
-            </div>
-          )}
-
-          <p className="text-sm md:text-base text-[#3F3F46] leading-relaxed">
-            {project.full_desc || project.short_desc}
+          <p className="text-xs sm:text-sm text-[#FAF6EE]/82 leading-relaxed">
+            {project.short_desc}
           </p>
 
-          {stats.length > 0 && (
-            <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-5 bg-[#F5F4F0] border border-[#0A0A0D]/10">
-              {stats.map(([label, val]) => (
-                <div key={label}>
-                  <dt className="font-mono text-[11px] text-[#71717A]">{label}</dt>
-                  <dd className="text-sm font-semibold text-[#0A0A0D] tabular-nums mt-1">{val}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
-          {project.features && project.features.length > 0 && (
-            <div className="space-y-3">
-              <h3 className="font-editorial text-2xl text-[#0A0A0D]">
-                Points clés d&apos;architecture
-              </h3>
-              <ul className="space-y-2 text-sm text-[#52525B]">
-                {project.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-3">
-                    <span className="mt-2 w-1.5 h-1.5 bg-[#0A0A0D] shrink-0" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {project.github_repos && project.github_repos.length > 0 && (
-            <div className="space-y-3">
-              <h3 className="font-editorial text-2xl text-[#0A0A0D]">
-                Dépôts de l&apos;écosystème ({project.github_repos.length})
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {project.github_repos.map((repo) => (
-                  <a
-                    key={repo.repo}
-                    href={repo.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between px-4 py-3 bg-[#F5F4F0] border border-[#0A0A0D]/12 text-xs font-medium text-[#0A0A0D] hover:bg-[#0A0A0D] hover:text-[#F5F4F0] transition-colors"
-                  >
-                    <span>{repo.label}</span>
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="flex flex-wrap gap-3 pt-5 border-t border-[#0A0A0D]/12">
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#FAF6EE]/14">
             {links.github && (
               <a
                 href={links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#0A0A0D] text-xs font-semibold text-[#F5F4F0] hover:bg-[#27272A] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FAF6EE] text-[#120E14] text-xs font-semibold hover:bg-[#FBBF24] transition-colors"
               >
                 <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Code source GitHub</span>
+                <span>GitHub</span>
               </a>
             )}
             {(links.website || links.demo) && (
@@ -180,10 +113,10 @@ export default function ProjectCaseStudyModal({
                 href={links.website || links.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 border border-[#0A0A0D]/20 text-xs font-medium text-[#0A0A0D] hover:bg-[#0A0A0D] hover:text-[#F5F4F0] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full meadow-input text-xs text-[#FAF6EE] hover:border-[#FAF6EE]/50 transition-colors"
               >
                 <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Site / Démo live</span>
+                <span>Voir le site</span>
               </a>
             )}
             {(links.exe || links.apk || links.playstore) && (
@@ -191,10 +124,10 @@ export default function ProjectCaseStudyModal({
                 href={links.exe || links.apk || links.playstore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 border border-[#0A0A0D]/20 text-xs font-medium text-[#0A0A0D] hover:bg-[#0A0A0D] hover:text-[#F5F4F0] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full meadow-input text-xs text-[#FAF6EE] hover:border-[#FAF6EE]/50 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Télécharger / Store</span>
+                <span>Télécharger</span>
               </a>
             )}
           </div>

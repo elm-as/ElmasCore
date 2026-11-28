@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchElmasGitHubSnapshot, getLocalElmasSnapshot } from '../../github/github-elmas-service';
+import type { GitHubSnapshot } from '../../github/github-types';
 import { CURATED_PROJECTS } from '../../projects/curated-catalog';
 import type { OsProject } from '../../projects/project-types';
 import { enrichProjectsWithGitHub, fetchProjectsRegistry } from '../../projects/projects-service';
@@ -9,14 +10,18 @@ import { FALLBACK_OS_TEAM, type OsTeamMember } from '../../team/team-types';
 export interface PortfolioRegistryState {
   projects: OsProject[];
   teamMembers: OsTeamMember[];
+  githubSnapshot: GitHubSnapshot;
   totalStars: number;
   refresh: () => Promise<void>;
 }
 
 /**
- * Loads curated + Supabase + GitHub-enriched projects and team members once at shell level.
+ * Loads curated + Supabase + GitHub-enriched projects, team members, and live `@elm-as` GitHub snapshot once at shell level.
  */
 export function usePortfolioRegistry(): PortfolioRegistryState {
+  const [githubSnapshot, setGithubSnapshot] = useState<GitHubSnapshot>(() =>
+    getLocalElmasSnapshot()
+  );
   const [projects, setProjects] = useState<OsProject[]>(() =>
     enrichProjectsWithGitHub(CURATED_PROJECTS, getLocalElmasSnapshot())
   );
@@ -28,6 +33,7 @@ export function usePortfolioRegistry(): PortfolioRegistryState {
         fetchTeamMembers(),
         fetchElmasGitHubSnapshot(),
       ]);
+      setGithubSnapshot(snapshot);
       setTeamMembers(teamResult.members);
       const projectsResult = await fetchProjectsRegistry(teamResult.members);
       setProjects(enrichProjectsWithGitHub(projectsResult.projects, snapshot));
@@ -45,5 +51,5 @@ export function usePortfolioRegistry(): PortfolioRegistryState {
     [projects]
   );
 
-  return { projects, teamMembers, totalStars, refresh };
+  return { projects, teamMembers, githubSnapshot, totalStars, refresh };
 }

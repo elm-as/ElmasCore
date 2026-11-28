@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="evg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="22" fill="url(#evg)" stroke="#38BDF8" stroke-width="3"/>
+  <path d="M20 78 C34 78, 38 34, 52 34 C66 34, 68 72, 82 72 C92 72, 95 44, 102 44" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M20 88 H100" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+  <text x="60" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="22">EViews</text>
+</svg>

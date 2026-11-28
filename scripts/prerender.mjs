@@ -19,14 +19,14 @@ const routes = [
   {
     route: '',
     title: 'Elmas Tresor Oulobo — ElmasCore | Systèmes, Data Science & Ingénierie Créative',
-    description: "Portfolio d'Elmas Tresor Oulobo et du studio ElmasCore : architectures systèmes, 11 systèmes Data Science souverains, moteurs 2D/3D et applications en production.",
+    description: "Portfolio d'Elmas Tresor Oulobo et du studio ElmasCore : architectures systèmes, 15 systèmes Data Science souverains, moteurs 2D/3D et applications en production.",
     keywords: "ElmasCore, Elmas Tresor Oulobo, portfolio, architecte logiciel, Data Science, WebGL, Rust, Tauri, Flutter, React, Côte d'Ivoire",
     url: 'https://elmas.solutions/',
   },
   {
     route: 'datascience',
-    title: 'DataScience Hub (11 Systèmes) — ElmasCore',
-    description: "Onze dépôts autonomes de Data Science, économétrie causale, imagerie médicale et ML compétitif.",
+    title: 'DataScience Hub (15 Systèmes) — ElmasCore',
+    description: "Quinze dépôts autonomes de Data Science, économétrie causale, imagerie médicale, cybersécurité zero-day et ML compétitif.",
     keywords: "Data Science, Kaggle, LightGBM, PyTorch, Causal ML, Survival Analysis, ElmasCore",
     url: 'https://elmas.solutions/datascience',
   },

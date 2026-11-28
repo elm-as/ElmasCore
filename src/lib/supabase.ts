@@ -25,5 +25,12 @@ export function isSupabaseConfigured(): boolean {
 
 export const supabase = createClient(
   supabaseConfigured ? supabaseUrl : PLACEHOLDER_URL,
-  supabaseConfigured ? supabaseAnonKey : PLACEHOLDER_KEY
+  supabaseConfigured ? supabaseAnonKey : PLACEHOLDER_KEY,
+  {
+    auth: {
+      // Evite la boucle infinie de refresh_token quand l'instance Supabase est en pause ou hors ligne.
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  }
 );

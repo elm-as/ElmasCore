@@ -144,7 +144,7 @@ export function getJobPostingSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
-    title: 'Développeurs & Ingénieurs Associés — Elmas Core',
+    title: 'Développeurs & Ingénieurs Associés | Elmas Core',
     description:
       "Elmas Core recrute des développeurs game/3D, mobile, web fullstack et ingénieurs desktop/système pour rejoindre le collectif en tant qu'associés et co-bâtir des projets et jeux ambitieux.",
     identifier: {

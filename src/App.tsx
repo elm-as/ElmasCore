@@ -8,11 +8,12 @@ import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 import SkillsPage from './pages/SkillsPage';
 import StudioPage from './pages/StudioPage';
+import { ADMIN_PORTAL_ENABLED } from './lib/feature-flags';
 
-const AdminPortalPage = lazy(() => import('./pages/AdminPortalPage'));
+const AdminPortalPage = ADMIN_PORTAL_ENABLED ? lazy(() => import('./pages/AdminPortalPage')) : null;
 
 /**
- * ElmasCore — Multi-Tab Portfolio backed by automatic Three.js voxel landscapes + private SysAdmin console.
+ * ElmasCore: multi-tab portfolio on automatic Three.js voxel landscapes (admin console behind a feature flag).
  */
 export default function App() {
   const { projects, teamMembers, githubSnapshot, totalStars } = usePortfolioRegistry();
@@ -52,14 +53,16 @@ export default function App() {
           />
         </Route>
 
-        <Route
-          path="/sys-portal-admin"
-          element={
-            <Suspense fallback={<div className="min-h-screen bg-[#08080C]" />}>
-              <AdminPortalPage />
-            </Suspense>
-          }
-        />
+        {AdminPortalPage && (
+          <Route
+            path="/sys-portal-admin"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-[#08080C]" />}>
+                <AdminPortalPage />
+              </Suspense>
+            }
+          />
+        )}
       </Routes>
     </Router>
   );

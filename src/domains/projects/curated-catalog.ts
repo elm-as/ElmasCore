@@ -2,17 +2,25 @@ import { CURATED_FLAGSHIPS } from './curated-flagships';
 import { CURATED_SYSTEMS } from './curated-systems';
 import type { OsProject } from './project-types';
 
+export const TIER1_FEATURED_SLUGS = ['datascience-hub', 'dm-dd', 'openstats', 'lsfb-live'] as const;
+
+function tierRank(project: OsProject): number {
+  const rank = (TIER1_FEATURED_SLUGS as readonly string[]).indexOf(project.slug || project.id);
+  return rank === -1 ? TIER1_FEATURED_SLUGS.length : rank;
+}
+
 /**
- * Complete curated catalog of 15 real `elm-as` engineering systems (Tier 1 flagships first).
+ * Curated catalog of real `elm-as` systems: Tier 1 flagships first, in TIER1_FEATURED_SLUGS order.
  */
-export const CURATED_PROJECTS: OsProject[] = [...CURATED_FLAGSHIPS, ...CURATED_SYSTEMS];
+export const CURATED_PROJECTS: OsProject[] = [...CURATED_FLAGSHIPS, ...CURATED_SYSTEMS].sort(
+  (a, b) => tierRank(a) - tierRank(b)
+);
 
 /**
  * Fallback static project catalog used when Supabase is offline or unseeded.
  */
 export const FALLBACK_OS_PROJECTS: OsProject[] = CURATED_PROJECTS;
 
-export const TIER1_FEATURED_SLUGS = ['openstats', 'dm-dd', 'nerdsbattle'] as const;
 
 /**
  * Retired placeholder/gadget slugs purged from runtime catalogs and supabase_migration.sql.

@@ -76,7 +76,7 @@ export default function ProjectCaseStudyModal({
                 id="case-study-title"
                 className="font-editorial text-2xl sm:text-3xl text-[#FAF6EE] mt-0.5 leading-tight"
               >
-                {project.title.split('—')[0].trim()}
+                {project.title.split(/\s[—:]\s/)[0].trim()}
               </h2>
             </div>
 

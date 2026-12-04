@@ -98,7 +98,7 @@ export async function submitGuestbookNote(input: {
     return {
       note,
       persisted: false,
-      warning: 'Mode local (Supabase non configuré) : note affichée pour cette session.',
+      warning: 'Le livre d’or est en lecture seule pour le moment : ta note reste visible pendant cette visite uniquement.',
     };
   }
 

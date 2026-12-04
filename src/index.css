@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ===== ELMAS CORE — SHEER GLASS & ANIMATED MEADOW DESIGN SYSTEM ===== */
+/* ===== ELMAS CORE: SHEER GLASS & ANIMATED MEADOW DESIGN SYSTEM ===== */
 @theme {
   --color-noir: #0C0A10;
   --color-noir-elevated: #16131D;
@@ -56,7 +56,7 @@
   }
 }
 
-/* ===== SHEER FROSTED CRYSTAL SURFACE (34% tint — lets the 3D scene shine through) ===== */
+/* ===== SHEER FROSTED CRYSTAL SURFACE (34% tint, lets the 3D scene shine through) ===== */
 .meadow-panel {
   background: rgba(12, 11, 16, 0.34);
   backdrop-filter: blur(12px) saturate(135%);

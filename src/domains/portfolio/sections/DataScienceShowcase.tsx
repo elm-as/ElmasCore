@@ -1,9 +1,51 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { DATASCIENCE_SYSTEMS } from '../data/datascience-showcase';
+import { DATASCIENCE_SYSTEMS, type DataScienceSystemItem } from '../data/datascience-showcase';
+
+const DOMAIN_ORDER: DataScienceSystemItem['domain'][] = [
+  'Banque & Régulation',
+  'Finance & Risque',
+  'Santé & Clinique',
+  'Industrie, Climat & Supply',
+  'Sécurité, Éco & NLP',
+];
+
+const GROUPS = DOMAIN_ORDER.map((domain) => ({
+  domain,
+  items: DATASCIENCE_SYSTEMS.filter((sys) => sys.domain === domain),
+})).filter((group) => group.items.length > 0);
+
+function SystemRow({ sys }: { sys: DataScienceSystemItem } & React.Attributes) {
+  return (
+    <a
+      href={sys.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`${sys.dataset} · ${sys.summary}`}
+      className="group py-2.5 px-2 rounded-md flex items-center justify-between gap-4 hover:bg-[#FAF6EE]/[0.08] transition-colors focus-visible:outline-2 focus-visible:outline-[#FBBF24]"
+    >
+      <div className="flex items-baseline gap-2.5 min-w-0">
+        <span className="font-mono text-[11px] text-[#FBBF24] shrink-0 w-[4.5rem]">{sys.code}</span>
+        <span className="font-editorial text-xl text-[#FAF6EE] group-hover:text-[#FBBF24] transition-colors truncate">
+          {sys.name}
+        </span>
+      </div>
+
+      <div className="flex items-center gap-2 shrink-0">
+        <span className="font-mono text-[11px] text-[#FAF6EE]/70 tabular-nums hidden sm:inline">
+          {sys.headlineMetric.split('·')[0].split('(')[0].trim()}
+        </span>
+        <ArrowUpRight
+          className="w-3.5 h-3.5 text-[#FAF6EE]/45 group-hover:text-[#FBBF24] transition-colors"
+          aria-hidden="true"
+        />
+      </div>
+    </a>
+  );
+}
 
 /**
- * Ultra-simplified, sheer-glass 15-project Data Science index (zero nested cards, zero jargon bloat).
+ * Sheer-glass Data Science index, grouped by domain (count derived from the registry).
  */
 export default function DataScienceShowcase() {
   return (
@@ -29,32 +71,18 @@ export default function DataScienceShowcase() {
         </a>
       </div>
 
-      <div className="meadow-scroll max-h-[44svh] overflow-y-auto divide-y divide-[#FAF6EE]/10 pr-1">
-        {DATASCIENCE_SYSTEMS.map((sys) => (
-          <a
-            key={sys.code}
-            href={sys.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group py-2.5 px-2 rounded-md flex items-center justify-between gap-4 hover:bg-[#FAF6EE]/[0.08] transition-colors focus-visible:outline-2 focus-visible:outline-[#FBBF24]"
-          >
-            <div className="flex items-baseline gap-2.5 min-w-0">
-              <span className="font-mono text-[11px] text-[#FBBF24] shrink-0">{sys.code}</span>
-              <span className="font-editorial text-xl text-[#FAF6EE] group-hover:text-[#FBBF24] transition-colors truncate">
-                {sys.name}
-              </span>
+      <div className="meadow-scroll max-h-[44svh] overflow-y-auto pr-1 space-y-3">
+        {GROUPS.map((group) => (
+          <div key={group.domain}>
+            <h2 className="sticky top-0 z-10 py-1 px-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FAF6EE]/55 bg-[#120E14]/60 backdrop-blur-sm rounded">
+              {group.domain} <span className="tabular-nums">· {group.items.length}</span>
+            </h2>
+            <div className="divide-y divide-[#FAF6EE]/10">
+              {group.items.map((sys) => (
+                <SystemRow key={sys.code} sys={sys} />
+              ))}
             </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="font-mono text-[11px] text-[#FAF6EE]/70 tabular-nums hidden sm:inline">
-                {sys.headlineMetric.split('·')[0].split('(')[0].trim()}
-              </span>
-              <ArrowUpRight
-                className="w-3.5 h-3.5 text-[#FAF6EE]/45 group-hover:text-[#FBBF24] transition-colors"
-                aria-hidden="true"
-              />
-            </div>
-          </a>
+          </div>
         ))}
       </div>
     </section>

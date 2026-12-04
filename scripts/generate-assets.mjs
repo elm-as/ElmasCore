@@ -459,7 +459,7 @@ const PROJECTS = [
     slug: 'elmasguard',
     code: 'SYS-12 // CHARTER LINTER',
     title: 'ElmasGuard',
-    subtitle: 'Linter CLI Go — Conformité Charte ELMAS.md',
+    subtitle: 'Linter CLI Go : Conformité Charte ELMAS.md',
     repo: 'elm-as/elmasguard',
     tags: ['Go', 'CLI', 'ELMAS.md', 'CI Gate'],
     accent: '#10B981',
@@ -535,7 +535,7 @@ const PROJECTS = [
   {
     slug: 'dayana-os',
     code: 'SYS-15 // SOVEREIGN DESKTOP',
-    title: 'ElmasCore — DayanaOS',
+    title: 'ElmasCore : DayanaOS',
     subtitle: 'Station de Travail macOS Web · React 19 + Supabase',
     repo: 'elm-as/ElmasCore',
     tags: ['React 19', 'TypeScript', 'Tailwind v4', 'Supabase'],

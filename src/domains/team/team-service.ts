@@ -143,7 +143,7 @@ export async function submitTeamApplication(
   if (!isSupabaseConfigured()) {
     return {
       ok: false,
-      error: 'Base Supabase non configurée : transmission impossible hors ligne.',
+      error: 'Les candidatures en ligne sont suspendues pour le moment. Écris directement à elmastresoroulobo@gmail.com.',
     };
   }
 

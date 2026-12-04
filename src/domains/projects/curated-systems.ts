@@ -7,7 +7,7 @@ export const CURATED_SYSTEMS: OsProject[] = [
   {
     id: 'lsfb-live',
     slug: 'lsfb-live',
-    title: 'LSFB Live — Reconnaissance Langue des Signes',
+    title: 'LSFB Live : Reconnaissance Langue des Signes',
     category: 'Data & AI',
     short_desc:
       'Pipeline temps réel de reconnaissance de la langue des signes par vision par ordinateur et estimation squelettique.',
@@ -28,12 +28,13 @@ export const CURATED_SYSTEMS: OsProject[] = [
     domain: 'Accessibility',
     is_new: false,
     github_repo: 'lsfb-live',
-    tier: 2,
+    featured: true,
+    tier: 1,
   },
   {
     id: 'escode',
     slug: 'escode',
-    title: 'ESCode — Éditeur & Runtime Léger',
+    title: 'ESCode : Éditeur & Runtime Léger',
     category: 'System Architecture',
     short_desc:
       'Environnement de développement et d’exécution TypeScript haute vélocité orienté ergonomie clavier.',
@@ -59,7 +60,7 @@ export const CURATED_SYSTEMS: OsProject[] = [
   {
     id: 'kiln',
     slug: 'kiln',
-    title: 'Kiln — Moteur 2D C++17 & Jeu Lueur',
+    title: 'Kiln : Moteur 2D C++17 & Jeu Lueur',
     category: 'System Architecture',
     short_desc:
       'Moteur 2D natif écrit en C++17 (Win32 + OpenGL 3.3, zéro dépendance externe) accompagné du jeu Lueur.',
@@ -85,7 +86,7 @@ export const CURATED_SYSTEMS: OsProject[] = [
   {
     id: 'klasnet',
     slug: 'klasnet',
-    title: 'KlasNet — Plateforme Collaborative Académique',
+    title: 'KlasNet : Plateforme Collaborative Académique',
     category: 'Production Systems',
     short_desc:
       'Réseau structuré par filières pour le partage de ressources, exercices et coordination étudiante.',
@@ -111,7 +112,7 @@ export const CURATED_SYSTEMS: OsProject[] = [
   {
     id: 'hydrogen',
     slug: 'hydrogen',
-    title: 'Hydrogen — Runtime & Systèmes Rust',
+    title: 'Hydrogen : Runtime & Systèmes Rust',
     category: 'System Architecture',
     short_desc:
       'Exploration systèmes et architecture bas-niveau haute performance développée en Rust.',
@@ -137,7 +138,7 @@ export const CURATED_SYSTEMS: OsProject[] = [
   {
     id: 'gateshield',
     slug: 'gateshield',
-    title: 'GateShield — Reverse-Proxy Défensif Go',
+    title: 'GateShield : Reverse-Proxy Défensif Go',
     category: 'Security Concepts',
     short_desc:
       'Reverse-proxy HTTP défensif avec rate-limiting Token Bucket, protection anti-Slowloris et télémétrie temps réel.',
@@ -163,7 +164,7 @@ export const CURATED_SYSTEMS: OsProject[] = [
   {
     id: 'netsentinel',
     slug: 'netsentinel',
-    title: 'NetSentinel — Sonde Réseau & Z-Score Go',
+    title: 'NetSentinel : Sonde Réseau & Z-Score Go',
     category: 'Security Concepts',
     short_desc:
       'Sonde passive d’analyse de flux TCP/IP et détection statistique d’anomalies réseau (Welford & Z-Score).',
@@ -189,7 +190,7 @@ export const CURATED_SYSTEMS: OsProject[] = [
   {
     id: 'statrag',
     slug: 'statrag',
-    title: 'StatRAG — Pipeline RAG Auditée PostgreSQL',
+    title: 'StatRAG : Pipeline RAG Auditée PostgreSQL',
     category: 'Data & AI',
     short_desc:
       'Pipeline RAG PostgreSQL/pgvector sécurisée par RLS et évaluée par intervalles de confiance bootstrap.',
@@ -215,7 +216,7 @@ export const CURATED_SYSTEMS: OsProject[] = [
   {
     id: 'elmasguard',
     slug: 'elmasguard',
-    title: 'ElmasGuard — Linter CLI Charte ELMAS.md',
+    title: 'ElmasGuard : Linter CLI Charte ELMAS.md',
     category: 'System Architecture',
     short_desc:
       'Gardien automatisé et linter CLI en Go vérifiant la conformité à la charte d’ingénierie ElmasCore.',
@@ -241,20 +242,20 @@ export const CURATED_SYSTEMS: OsProject[] = [
   {
     id: 'datascience-hub',
     slug: 'datascience-hub',
-    title: 'DataScience Hub — 15 Systèmes Souverains',
+    title: 'DataScience Hub : 25 Systèmes Reproductibles',
     category: 'Data & AI',
     short_desc:
-      'Hub fédérant 15 systèmes complets d’analyse, économétrie causale, imagerie clinique, cybersécurité zero-day et ML compétitif (1.48M+ observations).',
+      'Hub de 25 études reproductibles sur données publiques réelles : risque bancaire et réglementaire, fraude et LCB-FT, santé, industrie et climat.',
     full_desc:
-      'Portail unifié regroupant 15 dépôts souverains d’ElmasCore : fraude Kaggle #26 (PCCF), pneumonie pédiatrique (Pneumonia), réadmission HRRP +$4.42M (HREOP), cybersécurité zero-day LOAO (NIDSZ), supply chain Olist (SCLDO), agronomie climatique (AGCRS), équité cardiaque BRFSS (CHDCF), scoring crédit (CCARP), rétention bancaire (BCCRI), énergie DE-LU (ERGF), survie NASA (CBMX), psychométrie (ISML), liquidité crypto (GCMDL), graphe financier (FINSG) et économétrie panel (GGVCF).',
+      'Chaque dépôt suit le même protocole : données publiques téléchargées par script, validation hors-temps sans fuite, tests automatisés, dashboard Plotly et README documenté (formules, résultats, limites). Le bloc bancaire couvre stress tests FDIC (BSSTE), VaR / ES Bâle (MRVAR), PD et IFRS 9 (CRDPD), LGD (LGDIF), dépôts (DEPRN), courbe des taux (YCFMD) et liquidité des distributeurs (ATMLO).',
     status: 'Operational',
-    tags: ['Python', 'LightGBM', 'PyTorch', 'Causal DML', 'Conformal', 'SHAP'],
-    stats: { Systèmes: '15 Dépôts', Observations: '1.48M+ Lignes', Charte: 'ELMAS.md' },
+    tags: ['Python', 'LightGBM', 'PyTorch', 'statsmodels', 'Bâle / IFRS 9', 'SHAP'],
+    stats: { Systèmes: '25 Dépôts', Validation: 'Hors-temps', Charte: 'ELMAS.md' },
     features: [
-      'PCCF, CCARP & BCCRI : fraude Kaggle #26 Top 2% (0.95331), crédit sans fuite (2.94 M€) et rétention (+460 k€)',
-      'Pneumonia, CHDCF & HREOP : ResNet-18 Grad-CAM (99.23%), équité BRFSS 246k et triage hospitalier HRRP (+$4.42M)',
-      'NIDSZ, SCLDO & AGCRS : détection zero-day UNSW-NB15 (80.77% @ 0.1% FPR), SLA Olist et résilience climatique (0.9658 R²)',
-      'ERGF, CBMX, ISML, GCMDL, FINSG & GGVCF : énergie DE-LU, survie NASA, tri-cohortes, crypto et panels économétriques',
+      'BSSTE, MRVAR & CRDPD : alerte de faillite bancaire (0.8603 AUC), backtesting VaR de Bâle sur 18 ans, scorecard et staging IFRS 9',
+      'AMLGM, PCCF & CRDFX : -87.8% de fausses alertes LCB-FT, fraude Kaggle #26 Top 2% (0.95331), audit de fuite IEEE-CIS',
+      'CCARP, BCCRI & BNBOR : profit crédit (2.94 M€), rétention (+460 k€) et recommandation de produits bancaires',
+      'HREOP, CHDCF, Pneumonia, NIDSZ, SCLDO, AGCRS et 9 autres : santé, cybersécurité, supply chain, climat et énergie',
     ],
     screenshots: ['/projects/datascience-hub.png'],
     preview_image: '/projects/datascience-hub.png',
@@ -281,13 +282,24 @@ export const CURATED_SYSTEMS: OsProject[] = [
       { label: 'ISML (Tri-Cohort 6,532)', repo: 'ISML', url: 'https://github.com/elm-as/ISML' },
       { label: 'FINSG (NLP Graph Risk)', repo: 'FINSG', url: 'https://github.com/elm-as/FINSG' },
       { label: 'GGVCF (Panel Econometrics)', repo: 'GGVCF', url: 'https://github.com/elm-as/GGVCF' },
+      { label: 'BSSTE (Bank Stress Testing)', repo: 'BSSTE', url: 'https://github.com/elm-as/BSSTE' },
+      { label: 'MRVAR (Basel VaR/ES)', repo: 'MRVAR', url: 'https://github.com/elm-as/MRVAR' },
+      { label: 'CRDPD (PD & IFRS 9)', repo: 'CRDPD', url: 'https://github.com/elm-as/CRDPD' },
+      { label: 'AMLGM (AML Graph)', repo: 'AMLGM', url: 'https://github.com/elm-as/AMLGM' },
+      { label: 'CRDFX (Card Fraud Leakage)', repo: 'CRDFX', url: 'https://github.com/elm-as/CRDFX' },
+      { label: 'LGDIF (LGD & IFRS 9)', repo: 'LGDIF', url: 'https://github.com/elm-as/LGDIF' },
+      { label: 'DEPRN (Deposit Runoff)', repo: 'DEPRN', url: 'https://github.com/elm-as/DEPRN' },
+      { label: 'YCFMD (Yield Curve IRRBB)', repo: 'YCFMD', url: 'https://github.com/elm-as/YCFMD' },
+      { label: 'BNBOR (Next-Best-Offer)', repo: 'BNBOR', url: 'https://github.com/elm-as/BNBOR' },
+      { label: 'ATMLO (ATM Liquidity)', repo: 'ATMLO', url: 'https://github.com/elm-as/ATMLO' },
     ],
-    tier: 2,
+    featured: true,
+    tier: 1,
   },
   {
     id: '4myheart',
     slug: '4myheart',
-    title: '4myHeart — Simulations Physiques Génératives',
+    title: '4myHeart : Simulations Physiques Génératives',
     category: 'Data & AI',
     short_desc:
       'Programmes courts génératifs et simulations physiques mathématiques au format 9:16 écrits en C et Python.',

@@ -1,6 +1,7 @@
 export type DataScienceDomainFilter =
   | 'Tous'
   | 'Finance & Risque'
+  | 'Banque & Régulation'
   | 'Santé & Clinique'
   | 'Industrie, Climat & Supply'
   | 'Sécurité, Éco & NLP';
@@ -16,7 +17,7 @@ export interface DataScienceSystemItem {
 }
 
 /**
- * Complete registry of all 15 sovereign Data Science & ML submodules in elm-as/DataScience (1,483,124 observations).
+ * Registry of the 25 Data Science & ML submodules of elm-as/DataScience, grouped by domain in the showcase.
  */
 export const DATASCIENCE_SYSTEMS: DataScienceSystemItem[] = [
   {
@@ -47,6 +48,33 @@ export const DATASCIENCE_SYSTEMS: DataScienceSystemItem[] = [
     githubUrl: 'https://github.com/elm-as/BCCRI',
   },
   {
+    code: 'AMLGM',
+    name: 'Anti-Money Laundering Graph',
+    domain: 'Finance & Risque',
+    dataset: '5 078 345 virements (IBM AML HI-Small)',
+    headlineMetric: '-87.8% fausses alertes · 0.7848 PR-AUC circuits',
+    summary: 'Motifs causaux (cycles, fan-out, smurfing) et GraphSAGE dirigé sur 370 circuits de blanchiment.',
+    githubUrl: 'https://github.com/elm-as/AMLGM',
+  },
+  {
+    code: 'CRDFX',
+    name: 'Card Fraud Sequences & Leakage',
+    domain: 'Finance & Risque',
+    dataset: '590 540 transactions (IEEE-CIS)',
+    headlineMetric: '0.537 PR-AUC · fuite 0.556 → 0.531',
+    summary: 'Rejeu en direct des agrégats Kaggle : le gain des « magic features » venait du futur. Seuil fixé en dollars.',
+    githubUrl: 'https://github.com/elm-as/CRDFX',
+  },
+  {
+    code: 'BNBOR',
+    name: 'Banking Next-Best-Offer',
+    domain: 'Finance & Risque',
+    dataset: '13,6M lignes Santander (24 produits)',
+    headlineMetric: '0.8309 MAP@7 · 115 806 clients OOT',
+    summary: 'LambdaRank comparé à Markov et ALS implicite, avec une politique anti-sollicitation chiffrée.',
+    githubUrl: 'https://github.com/elm-as/BNBOR',
+  },
+  {
     code: 'GCMDL',
     name: 'Global Crypto Market Liquidity',
     domain: 'Finance & Risque',
@@ -54,6 +82,69 @@ export const DATASCIENCE_SYSTEMS: DataScienceSystemItem[] = [
     headlineMetric: '0.9996 Tail-Risk AUC · 99.5% Acc',
     summary: 'Télémétrie Amihud & Corwin-Schultz prédisant les effondrements structurels FDV > -85%.',
     githubUrl: 'https://github.com/elm-as/GCMDL',
+  },
+  {
+    code: 'BSSTE',
+    name: 'Banking Systemic Stress-Testing',
+    domain: 'Banque & Régulation',
+    dataset: 'FDIC Call Reports + 588 faillites + FRED',
+    headlineMetric: '0.8603 AUC · SVB à -0.81% Tier 1',
+    summary: 'VAR(4) macro, alerte de faillite à 8 trimestres et choc de taux IRRBB sur les bilans 2022Q4.',
+    githubUrl: 'https://github.com/elm-as/BSSTE',
+  },
+  {
+    code: 'MRVAR',
+    name: 'Market Risk VaR/ES Backtesting',
+    domain: 'Banque & Régulation',
+    dataset: 'Portefeuille multi-actifs 2003-2025',
+    headlineMetric: '0% zone rouge · -10.1% capital',
+    summary: 'Cinq moteurs VaR / ES testés sur 18 ans : Kupiec, Christoffersen, feu tricolore de Bâle et Z2.',
+    githubUrl: 'https://github.com/elm-as/MRVAR',
+  },
+  {
+    code: 'CRDPD',
+    name: 'PD Scorecard & IFRS 9',
+    domain: 'Banque & Régulation',
+    dataset: '307 511 dossiers (Home Credit)',
+    headlineMetric: 'Gini 0.518 · ECL +12.5%',
+    summary: 'Scorecard WoE explicable face à LightGBM calibré, staging SICR, ECL à vie et capital IRB.',
+    githubUrl: 'https://github.com/elm-as/CRDPD',
+  },
+  {
+    code: 'LGDIF',
+    name: 'Loss Given Default & IFRS 9',
+    domain: 'Banque & Régulation',
+    dataset: '5 627 prêts en défaut (LendingClub)',
+    headlineMetric: '0.0649 MAE · CRPS 0.0507',
+    summary: 'ZOIB et modèle hurdle pour une LGD bimodale, LGD downturn de Frye-Jacobs et ECL.',
+    githubUrl: 'https://github.com/elm-as/LGDIF',
+  },
+  {
+    code: 'DEPRN',
+    name: 'Deposit Runoff & NMD',
+    domain: 'Banque & Régulation',
+    dataset: '109 127 banque-trimestres (FDIC)',
+    headlineMetric: 'Bêta 0.44 · runoff ×3.1',
+    summary: 'Bêtas de dépôts du cycle 2022-2024, alerte de fuite autour de SVB et traitement NMD de Bâle.',
+    githubUrl: 'https://github.com/elm-as/DEPRN',
+  },
+  {
+    code: 'YCFMD',
+    name: 'Yield-Curve Factor Modelling',
+    domain: 'Banque & Régulation',
+    dataset: '293 courbes du Trésor US (2001-2025)',
+    headlineMetric: '3.3 pb Svensson · BCBS 368',
+    summary: 'Nelson-Siegel / Svensson, prévision Diebold-Li contre marche aléatoire et scénarios IRRBB.',
+    githubUrl: 'https://github.com/elm-as/YCFMD',
+  },
+  {
+    code: 'ATMLO',
+    name: 'ATM Cash Liquidity',
+    domain: 'Banque & Régulation',
+    dataset: '111 distributeurs NN5 (Royaume-Uni)',
+    headlineMetric: '18.52% wMAPE · cohérence 0',
+    summary: 'Prévision hiérarchique réconciliée (MinT) et tournées de recharge (s, S) au fractile newsvendor.',
+    githubUrl: 'https://github.com/elm-as/ATMLO',
   },
   {
     code: 'Pneumonia',

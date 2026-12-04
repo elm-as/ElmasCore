@@ -6,6 +6,7 @@ import {
   SoftwareBrandLogo,
   type SoftwareLogoId,
 } from '../domains/portfolio/sections/SoftwareBrandLogos';
+import { DATASCIENCE_SYSTEMS } from '../domains/portfolio/data/datascience-showcase';
 import { getOrganizationSchema, getWebSiteSchema } from '../domains/seo/seo-schemas';
 import { useSeo } from '../domains/seo/use-seo';
 
@@ -40,7 +41,7 @@ export default function HomePage({
   const navigate = useNavigate();
 
   useSeo({
-    title: 'Elmas Tresor Oulobo — ElmasCore | Systèmes, Data Science & Ingénierie Créative',
+    title: 'Elmas Tresor Oulobo (ElmasCore) | Systèmes, Data Science & Ingénierie Créative',
     description:
       'Portfolio d’Elmas Tresor Oulobo et du studio ElmasCore : architectures systèmes, Data Science (Excel, Power BI, Stata, EViews, Python) et moteurs natifs.',
     keywords: [
@@ -79,7 +80,7 @@ export default function HomePage({
       <div className="flex items-center justify-center gap-3.5 font-mono text-[11px] text-[#FAF6EE]/70 tabular-nums pt-0.5">
         <span>{totalProjects} projets</span>
         <span aria-hidden="true">·</span>
-        <span>15 études Data</span>
+        <span>{DATASCIENCE_SYSTEMS.length} études Data</span>
         <span aria-hidden="true">·</span>
         <a
           href="https://github.com/elm-as"

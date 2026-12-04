@@ -1,1046 +1,121 @@
 {
-  "timestamp": "2026-11-17T15:20:41.562Z",
-  "serverMode": "preview",
-  "baseUrl": "http://127.0.0.1:8350",
+  "timestamp": "2026-12-04T12:53:38.524Z",
+  "serverMode": "external",
+  "baseUrl": "https://elmas.solutions",
   "browserName": "chrome",
   "reportPath": "C:\\Users\\elmas\\Desktop\\Projets\\ElmasCore\\tests\\e2e\\artifacts\\e2e-report.json",
   "summary": {
-    "total": 125,
-    "passed": 124,
+    "total": 13,
+    "passed": 13,
     "failed": 0,
-    "skipped": 1
+    "skipped": 0
   },
   "failures": [],
   "results": [
     {
-      "id": "T1-SHELL-01",
+      "id": "ROUTE/",
       "tier": 1,
-      "description": "Desktop shell boots cleanly with zero page scrollbars",
+      "description": "/ renders with the main navigation",
       "status": "pass",
-      "durationMs": 26,
+      "durationMs": 3137,
       "details": null
     },
     {
-      "id": "T1-SHELL-02",
+      "id": "ROUTE/projects",
       "tier": 1,
-      "description": "LockScreen activates via DayanaOS menu",
+      "description": "/projects renders with the main navigation",
       "status": "pass",
-      "durationMs": 1110,
+      "durationMs": 1897,
       "details": null
     },
     {
-      "id": "T1-SHELL-03",
+      "id": "ROUTE/datascience",
       "tier": 1,
-      "description": "LockScreen unlocks and preserves prior window state",
+      "description": "/datascience renders with the main navigation",
       "status": "pass",
-      "durationMs": 554,
+      "durationMs": 1800,
       "details": null
     },
     {
-      "id": "T1-SHELL-04",
+      "id": "ROUTE/skills",
       "tier": 1,
-      "description": "Clicking open wallpaper clears focus without closing windows",
+      "description": "/skills renders with the main navigation",
       "status": "pass",
-      "durationMs": 342,
+      "durationMs": 1852,
       "details": null
     },
     {
-      "id": "T1-SHELL-05",
+      "id": "ROUTE/studio",
       "tier": 1,
-      "description": "Interactive controls have valid clickable hitboxes",
+      "description": "/studio renders with the main navigation",
       "status": "pass",
-      "durationMs": 4,
+      "durationMs": 1898,
       "details": null
     },
     {
-      "id": "T1-MENU-01",
+      "id": "ROUTE/contact",
       "tier": 1,
-      "description": "MenuBar fixed at top with DayanaOS, clock, and SysAdmin trigger",
+      "description": "/contact renders with the main navigation",
       "status": "pass",
-      "durationMs": 11,
+      "durationMs": 1803,
       "details": null
     },
     {
-      "id": "T1-MENU-02",
-      "tier": 1,
-      "description": "DayanaOS dropdown exposes 5 system actions",
-      "status": "pass",
-      "durationMs": 331,
-      "details": null
-    },
-    {
-      "id": "T1-MENU-03",
-      "tier": 1,
-      "description": "DayanaOS dropdown closes on Escape key",
-      "status": "pass",
-      "durationMs": 350,
-      "details": null
-    },
-    {
-      "id": "T1-MENU-04",
-      "tier": 1,
-      "description": "MenuBar quick-launch buttons open and focus apps",
-      "status": "pass",
-      "durationMs": 348,
-      "details": null
-    },
-    {
-      "id": "T1-MENU-05",
-      "tier": 1,
-      "description": "MenuBar sound toggle switches state without error",
-      "status": "pass",
-      "durationMs": 286,
-      "details": null
-    },
-    {
-      "id": "T1-MENU-06",
-      "tier": 1,
-      "description": "MenuBar SysAdmin trigger opens Admin Command Center",
-      "status": "pass",
-      "durationMs": 433,
-      "details": null
-    },
-    {
-      "id": "T1-DOCK-01",
-      "tier": 1,
-      "description": "Dock renders all 7 OS app icons",
-      "status": "pass",
-      "durationMs": 3,
-      "details": null
-    },
-    {
-      "id": "T1-DOCK-02",
-      "tier": 1,
-      "description": "Clicking closed terminal Dock icon opens terminal",
-      "status": "pass",
-      "durationMs": 536,
-      "details": null
-    },
-    {
-      "id": "T1-DOCK-03",
-      "tier": 1,
-      "description": "Clicking focused Dock icon minimizes window",
-      "status": "pass",
-      "durationMs": 1137,
-      "details": null
-    },
-    {
-      "id": "T1-DOCK-04",
-      "tier": 1,
-      "description": "Clicking minimized Dock icon restores window",
-      "status": "pass",
-      "durationMs": 434,
-      "details": null
-    },
-    {
-      "id": "T1-DOCK-05",
-      "tier": 1,
-      "description": "Hovering Dock item shows tooltip and magnification",
-      "status": "pass",
-      "durationMs": 298,
-      "details": null
-    },
-    {
-      "id": "T1-SHORT-01",
-      "tier": 1,
-      "description": "Desktop shortcut grid contains all 7 OS shortcuts",
-      "status": "pass",
-      "durationMs": 9,
-      "details": null
-    },
-    {
-      "id": "T1-SHORT-02",
-      "tier": 1,
-      "description": "Clicking DayanaShell.sh shortcut launches terminal",
-      "status": "pass",
-      "durationMs": 1866,
-      "details": null
-    },
-    {
-      "id": "T1-SHORT-03",
-      "tier": 1,
-      "description": "DAYANA KERNEL telemetry widget displays system & Abidjan info",
-      "status": "pass",
-      "durationMs": 4,
-      "details": null
-    },
-    {
-      "id": "T1-SHORT-04",
-      "tier": 1,
-      "description": "Mobile telemetry banner renders at 390x844 on Bureau",
-      "status": "pass",
-      "durationMs": 1655,
-      "details": null
-    },
-    {
-      "id": "T1-SHORT-05",
-      "tier": 1,
-      "description": "Kernel telemetry counters use tabular-nums",
-      "status": "pass",
-      "durationMs": 2,
-      "details": null
-    },
-    {
-      "id": "T1-WIN-01",
-      "tier": 1,
-      "description": "All 7 OS windows open with title and ACTIVE badge",
-      "status": "pass",
-      "durationMs": 3896,
-      "details": null
-    },
-    {
-      "id": "T1-WIN-02",
-      "tier": 1,
-      "description": "Clicking another open window brings its zIndex to front",
-      "status": "pass",
-      "durationMs": 3920,
-      "details": null
-    },
-    {
-      "id": "T1-WIN-03",
-      "tier": 1,
-      "description": "Yellow minimize traffic light hides focused window",
-      "status": "pass",
-      "durationMs": 454,
-      "details": null
-    },
-    {
-      "id": "T1-WIN-04",
-      "tier": 1,
-      "description": "Green maximize traffic light toggles fullscreen and restore",
-      "status": "pass",
-      "durationMs": 1298,
-      "details": null
-    },
-    {
-      "id": "T1-WIN-05",
-      "tier": 1,
-      "description": "Double-clicking titlebar toggles maximize state",
-      "status": "pass",
-      "durationMs": 1203,
-      "details": null
-    },
-    {
-      "id": "T1-WIN-06",
-      "tier": 1,
-      "description": "Red close traffic light unmounts window",
-      "status": "pass",
-      "durationMs": 376,
-      "details": null
-    },
-    {
-      "id": "T1-WIN-07",
-      "tier": 1,
-      "description": "Dragging window titlebar translates window position",
-      "status": "pass",
-      "durationMs": 1056,
-      "details": null
-    },
-    {
-      "id": "T1-FINDER-01",
-      "tier": 1,
-      "description": "Finder category filter tabs update project list",
-      "status": "pass",
-      "durationMs": 1021,
-      "details": null
-    },
-    {
-      "id": "T1-FINDER-02",
-      "tier": 1,
-      "description": "Finder search input filters by project title (OpenStats)",
-      "status": "pass",
-      "durationMs": 184,
-      "details": null
-    },
-    {
-      "id": "T1-FINDER-03",
-      "tier": 1,
-      "description": "Finder search filters by tech stack keyword",
-      "status": "pass",
-      "durationMs": 209,
-      "details": null
-    },
-    {
-      "id": "T1-FINDER-04",
-      "tier": 1,
-      "description": "Clicking project list card updates right inspector pane",
-      "status": "pass",
-      "durationMs": 188,
-      "details": null
-    },
-    {
-      "id": "T1-FINDER-05",
-      "tier": 1,
-      "description": "Flagship projects render visual previews without broken images",
-      "status": "pass",
-      "durationMs": 2,
-      "details": null
-    },
-    {
-      "id": "T1-FINDER-06",
-      "tier": 1,
-      "description": "Inspector displays telemetry metrics with tabular-nums and assigned engineers",
-      "status": "pass",
-      "durationMs": 7,
-      "details": null
-    },
-    {
-      "id": "T1-CAT-01",
-      "tier": 1,
-      "description": "Curated catalog features OpenStats with elm-as link",
-      "status": "pass",
-      "durationMs": 171,
-      "details": null
-    },
-    {
-      "id": "T1-CAT-02",
-      "tier": 1,
-      "description": "Curated catalog features unified DM & DD with elm-as links",
-      "status": "pass",
-      "durationMs": 171,
-      "details": null
-    },
-    {
-      "id": "T1-CAT-03",
-      "tier": 1,
-      "description": "Curated catalog features NerdsBattle with elm-as link",
-      "status": "pass",
-      "durationMs": 183,
-      "details": null
-    },
-    {
-      "id": "T1-CAT-04",
-      "tier": 1,
-      "description": "Flagship projects appear in initial catalog order",
-      "status": "pass",
-      "durationMs": 13,
-      "details": null
-    },
-    {
-      "id": "T1-CAT-05",
-      "tier": 1,
-      "description": "All GitHub anchors target https://github.com/elm-as (no elmastresor)",
-      "status": "pass",
-      "durationMs": 10,
-      "details": null
-    },
-    {
-      "id": "T1-CAT-06",
-      "tier": 1,
-      "description": "All visible project preview images resolve with HTTP 200 and naturalWidth > 0",
-      "status": "pass",
-      "durationMs": 3,
-      "details": null
-    },
-    {
-      "id": "T1-GH-01",
-      "tier": 1,
-      "description": "App fetches and consumes elm-as GitHub API metadata",
-      "status": "pass",
-      "durationMs": 0,
-      "details": null
-    },
-    {
-      "id": "T1-GH-02",
-      "tier": 1,
-      "description": "UI displays elm-as GitHub link and live/snapshot metrics",
-      "status": "pass",
-      "durationMs": 1,
-      "details": null
-    },
-    {
-      "id": "T1-GH-03",
-      "tier": 1,
-      "description": "Session cache avoids redundant GitHub API bursts on reload",
-      "status": "pass",
-      "durationMs": 804,
-      "details": null
-    },
-    {
-      "id": "T1-GH-04",
-      "tier": 1,
-      "description": "Finder renders enriched repo stars/language cleanly",
-      "status": "pass",
-      "durationMs": 200,
-      "details": null
-    },
-    {
-      "id": "T1-GH-05",
-      "tier": 1,
-      "description": "Outgoing GitHub API requests contain zero hardcoded auth tokens",
-      "status": "pass",
-      "durationMs": 0,
-      "details": null
-    },
-    {
-      "id": "T1-TEAM-01",
-      "tier": 1,
-      "description": "Team window lists active members with NODE IDs and elm-as links",
-      "status": "pass",
-      "durationMs": 4,
-      "details": null
-    },
-    {
-      "id": "T1-TEAM-02",
-      "tier": 1,
-      "description": "Team Poles tab displays all 4 technical poles",
-      "status": "pass",
-      "durationMs": 328,
-      "details": null
-    },
-    {
-      "id": "T1-TEAM-03",
-      "tier": 1,
-      "description": "Team Join form enforces required fields on empty submit",
-      "status": "pass",
-      "durationMs": 669,
-      "details": null
-    },
-    {
-      "id": "T1-TEAM-04",
-      "tier": 1,
-      "description": "Team Join form submits cleanly against mocked Supabase 201",
-      "status": "pass",
-      "durationMs": 593,
-      "details": null
-    },
-    {
-      "id": "T1-TEAM-05",
-      "tier": 1,
-      "description": "Team Join form surfaces explicit error on Supabase 500",
-      "status": "pass",
-      "durationMs": 918,
-      "details": null
-    },
-    {
-      "id": "T1-LABS-01",
-      "tier": 1,
-      "description": "Engines 3D & Shaders presets and 120Hz toggle update viewport label",
-      "status": "pass",
-      "durationMs": 1068,
-      "details": null
-    },
-    {
-      "id": "T1-LABS-02",
-      "tier": 1,
-      "description": "Engines Rust Benchmark, Stack Matrix, and Manifesto tabs render",
-      "status": "pass",
-      "durationMs": 1041,
-      "details": null
-    },
-    {
-      "id": "T1-LABS-03",
-      "tier": 1,
-      "description": "Shamir GF(256) fragments and reconstructs secret with 2/3 quorum",
-      "status": "pass",
-      "durationMs": 1420,
-      "details": null
-    },
-    {
-      "id": "T1-LABS-04",
-      "tier": 1,
-      "description": "Vector Kernel computes cosine similarity score deterministically",
-      "status": "pass",
-      "durationMs": 321,
-      "details": null
-    },
-    {
-      "id": "T1-LABS-05",
-      "tier": 1,
-      "description": "Stegano LSB encodes payload into 8-bit binary output",
-      "status": "pass",
-      "durationMs": 716,
-      "details": null
-    },
-    {
-      "id": "T1-TERM-01",
-      "tier": 1,
-      "description": "Terminal boots with neofetch DayanaOS 2.6.4 banner",
-      "status": "pass",
-      "durationMs": 417,
-      "details": null
-    },
-    {
-      "id": "T1-TERM-02",
-      "tier": 1,
-      "description": "Terminal help and status commands print output",
-      "status": "pass",
-      "durationMs": 266,
-      "details": null
-    },
-    {
-      "id": "T1-TERM-03",
-      "tier": 1,
-      "description": "Terminal projects command launches/focuses Finder",
-      "status": "pass",
-      "durationMs": 397,
-      "details": null
-    },
-    {
-      "id": "T1-TERM-04",
-      "tier": 1,
-      "description": "Terminal clear command resets terminal buffer",
-      "status": "pass",
-      "durationMs": 664,
-      "details": null
-    },
-    {
-      "id": "T1-TERM-05",
-      "tier": 1,
-      "description": "Terminal handles unknown command gracefully",
-      "status": "pass",
-      "durationMs": 133,
-      "details": null
-    },
-    {
-      "id": "T1-NOTES-01",
-      "tier": 1,
-      "description": "Guestbook window lists initial notes with timestamps",
-      "status": "pass",
-      "durationMs": 458,
-      "details": null
-    },
-    {
-      "id": "T1-NOTES-02",
-      "tier": 1,
-      "description": "Signing Guestbook appends new note cleanly",
-      "status": "pass",
-      "durationMs": 601,
-      "details": null
-    },
-    {
-      "id": "T1-NOTES-03",
-      "tier": 1,
-      "description": "Guestbook blocks empty submission",
-      "status": "pass",
-      "durationMs": 572,
-      "details": null
-    },
-    {
-      "id": "T1-NOTES-04",
-      "tier": 1,
-      "description": "Contact tab exposes founder@elmas.solutions, Abidjan, and elm-as link",
-      "status": "pass",
-      "durationMs": 382,
-      "details": null
-    },
-    {
-      "id": "T1-NOTES-05",
-      "tier": 1,
-      "description": "Guestbook handles Supabase 500 error without unhandled exception",
-      "status": "pass",
-      "durationMs": 1011,
-      "details": null
-    },
-    {
-      "id": "T1-ADMIN-01",
-      "tier": 1,
-      "description": "SysAdmin Observateur role enforces READ-ONLY permissions",
-      "status": "pass",
-      "durationMs": 964,
-      "details": null
-    },
-    {
-      "id": "T1-ADMIN-02",
-      "tier": 1,
-      "description": "SysAdmin Éditeur Technique role enables WRITE-ONLY without delete",
-      "status": "pass",
-      "durationMs": 574,
-      "details": null
-    },
-    {
-      "id": "T1-ADMIN-03",
-      "tier": 1,
-      "description": "SysAdmin Founder // Root role grants ROOT ACCESS",
-      "status": "pass",
-      "durationMs": 441,
-      "details": null
-    },
-    {
-      "id": "T1-ADMIN-04",
-      "tier": 1,
-      "description": "SysAdmin Nouveau Projet opens creation form",
-      "status": "pass",
-      "durationMs": 438,
-      "details": null
-    },
-    {
-      "id": "T1-ADMIN-05",
-      "tier": 1,
-      "description": "SysAdmin Membres Équipe and Candidatures & Audit tabs switch cleanly",
-      "status": "pass",
-      "durationMs": 867,
-      "details": null
-    },
-    {
-      "id": "T1-ADMIN-06",
-      "tier": 1,
-      "description": "SysAdmin Synchroniser Supabase executes without uncaught error",
-      "status": "pass",
-      "durationMs": 643,
-      "details": null
-    },
-    {
-      "id": "T2-GEO-01",
+      "id": "DS-COUNT",
       "tier": 2,
-      "description": "All 7 windows stay inside safe workspace at 1920x1080",
+      "description": "Data Science page lists 25 systems",
       "status": "pass",
-      "durationMs": 5393,
+      "durationMs": 1338,
       "details": null
     },
     {
-      "id": "T2-GEO-02",
+      "id": "HOME-COUNTER",
       "tier": 2,
-      "description": "All 7 windows stay inside safe workspace at 1366x768",
+      "description": "Home counter shows the Data Science total",
       "status": "pass",
-      "durationMs": 5151,
+      "durationMs": 1395,
       "details": null
     },
     {
-      "id": "T2-GEO-03",
+      "id": "PROJECTS-ORDER",
       "tier": 2,
-      "description": "All 7 windows & Finder REGISTRES/search unclipped at 1280x720 and 1280x640",
+      "description": "Featured projects are listed first",
       "status": "pass",
-      "durationMs": 11452,
+      "durationMs": 1374,
       "details": null
     },
     {
-      "id": "T2-GEO-04",
-      "tier": 2,
-      "description": "Mobile 390x844 keeps all 7 windows inside safe area with Bureau minimize button",
-      "status": "pass",
-      "durationMs": 5795,
-      "details": null
-    },
-    {
-      "id": "T2-GEO-05",
-      "tier": 2,
-      "description": "Extreme upward drag (-400px) clamps below MenuBar at 1280x720 & 1366x768",
-      "status": "pass",
-      "durationMs": 2946,
-      "details": null
-    },
-    {
-      "id": "T2-GEO-06",
-      "tier": 2,
-      "description": "Extreme downward & horizontal drag clamps inside viewport & above Dock",
-      "status": "pass",
-      "durationMs": 1933,
-      "details": null
-    },
-    {
-      "id": "T2-GEO-07",
-      "tier": 2,
-      "description": "Maximize and restore keep Finder REGISTRES & search unclipped at 1280x720",
-      "status": "pass",
-      "durationMs": 974,
-      "details": null
-    },
-    {
-      "id": "T2-GEO-08",
-      "tier": 2,
-      "description": "Viewport resize from 1920x1080 -> 1280x720 -> 390x844 re-clamps open window",
-      "status": "pass",
-      "durationMs": 1058,
-      "details": null
-    },
-    {
-      "id": "T2-STACK-01",
-      "tier": 2,
-      "description": "26+ repeated focus clicks keep window zIndex below MenuBar and Dock",
-      "status": "pass",
-      "durationMs": 13230,
-      "details": null
-    },
-    {
-      "id": "T2-STACK-02",
-      "tier": 2,
-      "description": "15 repeated maximize toggles keep window zIndex below MenuBar",
-      "status": "pass",
-      "durationMs": 4763,
-      "details": null
-    },
-    {
-      "id": "T2-STACK-03",
-      "tier": 2,
-      "description": "All 7 windows open simultaneously (28 focus ops) keep zIndex ceiling",
-      "status": "pass",
-      "durationMs": 12733,
-      "details": null
-    },
-    {
-      "id": "T2-STACK-04",
-      "tier": 2,
-      "description": "MenuBar dropdown hit-tests cleanly over topmost window",
-      "status": "pass",
-      "durationMs": 511,
-      "details": null
-    },
-    {
-      "id": "T2-STACK-05",
-      "tier": 2,
-      "description": "LockScreen overlays MenuBar, Dock, and all windows",
-      "status": "pass",
-      "durationMs": 1493,
-      "details": null
-    },
-    {
-      "id": "T2-FINDER-01",
-      "tier": 2,
-      "description": "Whitespace-only search treats query as empty",
-      "status": "pass",
-      "durationMs": 1505,
-      "details": null
-    },
-    {
-      "id": "T2-FINDER-02",
-      "tier": 2,
-      "description": "Zero-match search displays empty state cleanly",
-      "status": "pass",
-      "durationMs": 129,
-      "details": null
-    },
-    {
-      "id": "T2-FINDER-03",
-      "tier": 2,
-      "description": "Regex special chars in search do not throw runtime error",
-      "status": "pass",
-      "durationMs": 122,
-      "details": null
-    },
-    {
-      "id": "T2-FINDER-04",
-      "tier": 2,
-      "description": "Cross-filter mismatch shows empty state and clears cleanly",
-      "status": "pass",
-      "durationMs": 784,
-      "details": null
-    },
-    {
-      "id": "T2-FINDER-05",
-      "tier": 2,
-      "description": "Clearing search recovers project selection without blank inspector",
-      "status": "pass",
-      "durationMs": 272,
-      "details": null
-    },
-    {
-      "id": "T2-NET-01",
-      "tier": 2,
-      "description": "Invalid route /does-not-exist-404 falls back cleanly to DayanaOS",
-      "status": "pass",
-      "durationMs": 433,
-      "details": null
-    },
-    {
-      "id": "T2-NET-02",
-      "tier": 2,
-      "description": "GitHub API 403 rate-limit triggers graceful local fallback",
-      "status": "pass",
-      "durationMs": 1332,
-      "details": null
-    },
-    {
-      "id": "T2-NET-03",
-      "tier": 2,
-      "description": "GitHub API 500 server error triggers graceful local fallback",
-      "status": "pass",
-      "durationMs": 1301,
-      "details": null
-    },
-    {
-      "id": "T2-NET-04",
-      "tier": 2,
-      "description": "GitHub API offline abort falls back cleanly without uncaught exception",
-      "status": "pass",
-      "durationMs": 1286,
-      "details": null
-    },
-    {
-      "id": "T2-NET-05",
-      "tier": 2,
-      "description": "Supabase offline abort boots curated fallback catalog without crash",
-      "status": "pass",
-      "durationMs": 1423,
-      "details": null
-    },
-    {
-      "id": "T2-NET-06",
-      "tier": 2,
-      "description": "Terminal whitespace input and empty Shamir secret handle boundaries safely",
-      "status": "pass",
-      "durationMs": 1379,
-      "details": null
-    },
-    {
-      "id": "T3-ROUTE-01",
+      "id": "SEC-ADMIN-OFF",
       "tier": 3,
-      "description": "Deep-links /projects and /projects/:id open and focus Finder",
+      "description": "Admin portal is not reachable",
       "status": "pass",
-      "durationMs": 1037,
+      "durationMs": 1434,
       "details": null
     },
     {
-      "id": "T3-ROUTE-02",
+      "id": "SEC-NO-BACKEND",
       "tier": 3,
-      "description": "Deep-links /team and /join open Team window",
+      "description": "No request is sent to Supabase",
       "status": "pass",
-      "durationMs": 879,
+      "durationMs": 1378,
       "details": null
     },
     {
-      "id": "T3-ROUTE-03",
+      "id": "SEC-SECRETS",
       "tier": 3,
-      "description": "Deep-links /labs and /labs/ghost-shard open R&D Labs",
+      "description": "No secret pattern in sources or dist",
       "status": "pass",
-      "durationMs": 980,
+      "durationMs": 284,
       "details": null
     },
     {
-      "id": "T3-ROUTE-04",
+      "id": "CHARTER",
       "tier": 3,
-      "description": "Deep-link /terminal opens Dayana Shell with neofetch",
+      "description": "ELMAS.md file-level rules hold in src/",
       "status": "pass",
-      "durationMs": 474,
-      "details": null
-    },
-    {
-      "id": "T3-ROUTE-05",
-      "tier": 3,
-      "description": "Deep-links /admin and /sys-portal-admin open SysAdmin Command Center",
-      "status": "pass",
-      "durationMs": 977,
-      "details": null
-    },
-    {
-      "id": "T3-ROUTE-06",
-      "tier": 3,
-      "description": "Deep-links /skills, /about, and /contact open Engines and Notes",
-      "status": "pass",
-      "durationMs": 1287,
-      "details": null
-    },
-    {
-      "id": "T3-COMBO-01",
-      "tier": 3,
-      "description": "Multi-window cascade + Dock toggle + MenuBar quick-switch consistency",
-      "status": "pass",
-      "durationMs": 4025,
-      "details": null
-    },
-    {
-      "id": "T3-COMBO-02",
-      "tier": 3,
-      "description": "Terminal -> Window launcher -> Finder -> Labs Shamir chain",
-      "status": "pass",
-      "durationMs": 3576,
-      "details": null
-    },
-    {
-      "id": "T3-COMBO-03",
-      "tier": 3,
-      "description": "Mobile 390x844 Bureau minimize -> shortcut launch -> Dock switch flow",
-      "status": "pass",
-      "durationMs": 3415,
-      "details": null
-    },
-    {
-      "id": "T3-COMBO-04",
-      "tier": 3,
-      "description": "SysAdmin RBAC role persists across window close and MenuBar reopen",
-      "status": "pass",
-      "durationMs": 3068,
-      "details": null
-    },
-    {
-      "id": "T3-COMBO-05",
-      "tier": 3,
-      "description": "Lock/Unlock retains maximized, floating, and minimized window states",
-      "status": "pass",
-      "durationMs": 4553,
-      "details": null
-    },
-    {
-      "id": "T4-RUNTIME-01",
-      "tier": 4,
-      "description": "Zero uncaught pageerrors and console.error messages",
-      "status": "pass",
-      "durationMs": 0,
-      "details": null
-    },
-    {
-      "id": "T4-RUNTIME-02",
-      "tier": 4,
-      "description": "All visible <img> elements load with naturalWidth > 0",
-      "status": "pass",
-      "durationMs": 2,
-      "details": null
-    },
-    {
-      "id": "T4-RUNTIME-03",
-      "tier": 4,
-      "description": "Zero 404 or SPA-fallback MIME-spoofed local assets",
-      "status": "pass",
-      "durationMs": 0,
-      "details": null
-    },
-    {
-      "id": "T4-UI-01",
-      "tier": 4,
-      "description": "Numeric telemetry and counters enforce tabular-nums",
-      "status": "pass",
-      "durationMs": 3,
-      "details": null
-    },
-    {
-      "id": "T4-UI-02",
-      "tier": 4,
-      "description": "Brand & aesthetic metadata aligned to obsidian + burnt coral",
-      "status": "pass",
-      "durationMs": 7,
-      "details": null
-    },
-    {
-      "id": "T4-CAT-01",
-      "tier": 4,
-      "description": "Rendered UI and src/ exclude retired slugs and NetGuard/AI Recrut",
-      "status": "pass",
-      "durationMs": 68,
-      "details": null
-    },
-    {
-      "id": "T4-CAT-02",
-      "tier": 4,
-      "description": "supabase_migration.sql includes cleanup DELETEs and curated seed",
-      "status": "pass",
-      "durationMs": 28,
-      "details": null
-    },
-    {
-      "id": "T4-CAT-03",
-      "tier": 4,
-      "description": "public/ and dist/ purge legacy fake DA PNGs and ai-recruit-logo.png",
-      "status": "pass",
-      "durationMs": 11,
-      "details": null
-    },
-    {
-      "id": "T4-SEC-01",
-      "tier": 4,
-      "description": "Source, vite.config.ts, and scripts/ contain zero exposed secrets",
-      "status": "pass",
-      "durationMs": 48,
-      "details": null
-    },
-    {
-      "id": "T4-SEC-02",
-      "tier": 4,
-      "description": "Built dist/ bundle contains zero secrets or retired placeholder slugs",
-      "status": "pass",
-      "durationMs": 42,
-      "details": null
-    },
-    {
-      "id": "T4-CHARTER-01",
-      "tier": 4,
-      "description": "All src/ (.ts/.tsx/.css) files obey ELMAS.md <=350 line limit",
-      "status": "pass",
-      "durationMs": 53,
-      "details": null
-    },
-    {
-      "id": "T4-CHARTER-02",
-      "tier": 4,
-      "description": "src/domains/ layout and explicit error handling comply with ELMAS.md",
-      "status": "pass",
-      "durationMs": 30,
-      "details": null
-    },
-    {
-      "id": "T4-CHARTER-03",
-      "tier": 4,
-      "description": "npm run lint and npm run build",
-      "status": "skip",
-      "durationMs": 0,
-      "message": "Skipped via --skip-build"
-    },
-    {
-      "id": "T4-SHOT-01",
-      "tier": 4,
-      "description": "Capture desktop-finder-open-1280x720.png",
-      "status": "pass",
-      "durationMs": 1763,
-      "details": null
-    },
-    {
-      "id": "T4-SHOT-02",
-      "tier": 4,
-      "description": "Capture desktop-finder-dragged-1280x720.png",
-      "status": "pass",
-      "durationMs": 858,
-      "details": null
-    },
-    {
-      "id": "T4-SHOT-03",
-      "tier": 4,
-      "description": "Capture desktop-finder-maximized-1280x720.png",
-      "status": "pass",
-      "durationMs": 637,
-      "details": null
-    },
-    {
-      "id": "T4-SHOT-04",
-      "tier": 4,
-      "description": "Capture desktop-multiwindow-dock-hover-1366x768.png",
-      "status": "pass",
-      "durationMs": 3159,
-      "details": null
-    },
-    {
-      "id": "T4-SHOT-05",
-      "tier": 4,
-      "description": "Capture desktop-1920x1080.png",
-      "status": "pass",
-      "durationMs": 1674,
-      "details": null
-    },
-    {
-      "id": "T4-SHOT-06",
-      "tier": 4,
-      "description": "Capture mobile-finder-and-bureau-390x844.png",
-      "status": "pass",
-      "durationMs": 3004,
+      "durationMs": 118,
       "details": null
     }
   ],
-  "screenshots": [
-    {
-      "name": "desktop-finder-open-1280x720.png",
-      "path": "C:\\Users\\elmas\\Desktop\\Projets\\ElmasCore\\tests\\e2e\\artifacts\\screenshots\\desktop-finder-open-1280x720.png"
-    },
-    {
-      "name": "desktop-finder-dragged-1280x720.png",
-      "path": "C:\\Users\\elmas\\Desktop\\Projets\\ElmasCore\\tests\\e2e\\artifacts\\screenshots\\desktop-finder-dragged-1280x720.png"
-    },
-    {
-      "name": "desktop-finder-maximized-1280x720.png",
-      "path": "C:\\Users\\elmas\\Desktop\\Projets\\ElmasCore\\tests\\e2e\\artifacts\\screenshots\\desktop-finder-maximized-1280x720.png"
-    },
-    {
-      "name": "desktop-multiwindow-dock-hover-1366x768.png",
-      "path": "C:\\Users\\elmas\\Desktop\\Projets\\ElmasCore\\tests\\e2e\\artifacts\\screenshots\\desktop-multiwindow-dock-hover-1366x768.png"
-    },
-    {
-      "name": "desktop-1920x1080.png",
-      "path": "C:\\Users\\elmas\\Desktop\\Projets\\ElmasCore\\tests\\e2e\\artifacts\\screenshots\\desktop-1920x1080.png"
-    },
-    {
-      "name": "mobile-finder-open-390x844.png",
-      "path": "C:\\Users\\elmas\\Desktop\\Projets\\ElmasCore\\tests\\e2e\\artifacts\\screenshots\\mobile-finder-open-390x844.png"
-    },
-    {
-      "name": "mobile-finder-and-bureau-390x844.png",
-      "path": "C:\\Users\\elmas\\Desktop\\Projets\\ElmasCore\\tests\\e2e\\artifacts\\screenshots\\mobile-finder-and-bureau-390x844.png"
-    }
-  ]
+  "screenshots": []
 }

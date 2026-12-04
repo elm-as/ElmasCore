@@ -114,39 +114,47 @@ ALTER TABLE job_applications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE guestbook_notes ENABLE ROW LEVEL SECURITY;
 
--- 9. Politiques RLS compatibles Gouvernance par Rôle (Zéro saisie de mot de passe requise)
-DROP POLICY IF EXISTS "Public Read Roles" ON system_roles;
-CREATE POLICY "Public Read Roles" ON system_roles FOR SELECT USING (true);
+-- 9. Politiques RLS
+-- Principe : la clé publique (anon) est visible dans le site, donc elle ne donne que
+--   * la lecture des tables affichées publiquement ;
+--   * l'insertion (sans lecture) pour le livre d'or et les candidatures.
+-- Aucune politique d'écriture n'est accordée à anon ou authenticated : les modifications
+-- passent par le tableau de bord Supabase ou la clé service_role (qui ignore RLS).
+-- Avant de réactiver la console /sys-portal-admin, ajouter des politiques d'écriture
+-- limitées au compte administrateur (par exemple via une table system_roles liée à auth.uid()).
 
-DROP POLICY IF EXISTS "Public Read Projects" ON projects;
-DROP POLICY IF EXISTS "Admin All Projects" ON projects;
-DROP POLICY IF EXISTS "Role Access Projects" ON projects;
-CREATE POLICY "Role Access Projects" ON projects FOR ALL USING (true) WITH CHECK (true);
+DO $$
+DECLARE pol record;
+BEGIN
+  FOR pol IN
+    SELECT policyname, tablename FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename IN ('system_roles', 'projects', 'team_members', 'project_members',
+                        'job_applications', 'audit_logs', 'guestbook_notes')
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', pol.policyname, pol.tablename);
+  END LOOP;
+END $$;
 
-DROP POLICY IF EXISTS "Public Read Team" ON team_members;
-DROP POLICY IF EXISTS "Admin All Team" ON team_members;
-DROP POLICY IF EXISTS "Role Access Team" ON team_members;
-CREATE POLICY "Role Access Team" ON team_members FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Public read projects" ON projects FOR SELECT TO anon, authenticated USING (true);
+CREATE POLICY "Public read team" ON team_members FOR SELECT TO anon, authenticated USING (true);
+CREATE POLICY "Public read project members" ON project_members FOR SELECT TO anon, authenticated USING (true);
+CREATE POLICY "Public read guestbook" ON guestbook_notes FOR SELECT TO anon, authenticated USING (true);
 
-DROP POLICY IF EXISTS "Public Read Project Members" ON project_members;
-DROP POLICY IF EXISTS "Admin All Project Members" ON project_members;
-DROP POLICY IF EXISTS "Role Access Project Members" ON project_members;
-CREATE POLICY "Role Access Project Members" ON project_members FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Public insert guestbook" ON guestbook_notes FOR INSERT TO anon, authenticated
+  WITH CHECK (char_length(author) BETWEEN 1 AND 80 AND char_length(message) BETWEEN 1 AND 1000);
 
-DROP POLICY IF EXISTS "Public Insert Applications" ON job_applications;
-DROP POLICY IF EXISTS "Admin Read Applications" ON job_applications;
-DROP POLICY IF EXISTS "Role Access Applications" ON job_applications;
-CREATE POLICY "Role Access Applications" ON job_applications FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Public insert applications" ON job_applications FOR INSERT TO anon, authenticated
+  WITH CHECK (
+    char_length(full_name) BETWEEN 1 AND 120
+    AND char_length(email) BETWEEN 3 AND 254
+    AND char_length(message) BETWEEN 1 AND 4000
+    AND status = 'pending'
+  );
 
-DROP POLICY IF EXISTS "Admin Read Logs" ON audit_logs;
-DROP POLICY IF EXISTS "Admin Insert Logs" ON audit_logs;
-DROP POLICY IF EXISTS "Role Access Logs" ON audit_logs;
-CREATE POLICY "Role Access Logs" ON audit_logs FOR ALL USING (true) WITH CHECK (true);
+-- system_roles, audit_logs et la lecture de job_applications : aucune politique, donc aucun accès public.
 
-DROP POLICY IF EXISTS "Role Access Guestbook" ON guestbook_notes;
-CREATE POLICY "Role Access Guestbook" ON guestbook_notes FOR ALL USING (true) WITH CHECK (true);
-
--- 10. Buckets de Stockage (avatars & downloads)
+-- 10. Buckets de stockage (avatars & downloads) : lecture publique, écriture réservée à service_role
 INSERT INTO storage.buckets (id, name, public, file_size_limit)
 VALUES ('avatars', 'avatars', true, 10485760)
 ON CONFLICT (id) DO UPDATE SET public = true;
@@ -158,14 +166,12 @@ ON CONFLICT (id) DO UPDATE SET public = true;
 DROP POLICY IF EXISTS "Avatar Public Access" ON storage.objects;
 DROP POLICY IF EXISTS "Admin Avatar Management" ON storage.objects;
 DROP POLICY IF EXISTS "Role Avatar Management" ON storage.objects;
-CREATE POLICY "Role Avatar Management" ON storage.objects
-FOR ALL USING (bucket_id = 'avatars') WITH CHECK (bucket_id = 'avatars');
-
 DROP POLICY IF EXISTS "Downloads Public Access" ON storage.objects;
 DROP POLICY IF EXISTS "Admin Downloads Management" ON storage.objects;
 DROP POLICY IF EXISTS "Role Downloads Management" ON storage.objects;
-CREATE POLICY "Role Downloads Management" ON storage.objects
-FOR ALL USING (bucket_id = 'downloads') WITH CHECK (bucket_id = 'downloads');
+DROP POLICY IF EXISTS "Public read site buckets" ON storage.objects;
+CREATE POLICY "Public read site buckets" ON storage.objects FOR SELECT TO anon, authenticated
+  USING (bucket_id IN ('avatars', 'downloads'));
 
 -- 11. Nettoyage strict des anciens logos mocks ou placeholders éventuels
 UPDATE projects

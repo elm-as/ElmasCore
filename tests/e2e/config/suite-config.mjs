@@ -1,56 +1,11 @@
 import path from 'node:path';
 
-export const APP_IDS = [
-  'projects',
-  'team',
-  'engines',
-  'ghost-shard',
-  'terminal',
-  'notes',
-  'admin',
-];
-
-export const APP_TITLES = {
-  projects: 'Dayana Finder',
-  team: 'Collectif Elmas Core',
-  engines: 'Studio 3D',
-  'ghost-shard': 'Laboratoires R&D',
-  terminal: 'Terminal',
-  notes: 'Notes & Contact',
-  admin: 'SysAdmin Command Center',
-};
-
-export const APP_SHORT_NAMES = {
-  projects: 'Projets (Finder)',
-  team: 'Collectif & Équipe',
-  engines: 'Stack & Manifeste',
-  'ghost-shard': 'Laboratoires R&D',
-  terminal: 'Dayana Shell',
-  notes: 'Notes & Contact',
-  admin: 'SysAdmin Root',
-};
-
 export const VIEWPORTS = {
   desktopFhd: { name: '1920x1080', width: 1920, height: 1080, isMobile: false },
   desktopLaptop: { name: '1366x768', width: 1366, height: 768, isMobile: false },
   desktopTight: { name: '1280x720', width: 1280, height: 720, isMobile: false },
   mobile: { name: '390x844', width: 390, height: 844, isMobile: true },
 };
-
-export const DEEP_LINK_ROUTES = [
-  { path: '/projects', expectedApp: 'projects' },
-  { path: '/projects/openstats', expectedApp: 'projects' },
-  { path: '/team', expectedApp: 'team' },
-  { path: '/join', expectedApp: 'team' },
-  { path: '/skills', expectedApp: 'engines' },
-  { path: '/about', expectedApp: 'engines' },
-  { path: '/labs', expectedApp: 'ghost-shard' },
-  { path: '/labs/ghost-shard', expectedApp: 'ghost-shard' },
-  { path: '/terminal', expectedApp: 'terminal' },
-  { path: '/contact', expectedApp: 'notes' },
-  { path: '/admin', expectedApp: 'admin' },
-  { path: '/sys-portal-admin', expectedApp: 'admin' },
-];
 
 export const RETIRED_SLUGS_AND_TERMS = [
   'NetGuard',
@@ -60,7 +15,7 @@ export const RETIRED_SLUGS_AND_TERMS = [
   'med-connect',
   'datasci-os',
   'scholarly-erp',
-  'elmastresor',
+  'github.com/elmastresor',
   'github.com/elm-as/ghost-shard',
 ];
 

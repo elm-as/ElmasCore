@@ -19,7 +19,7 @@ export default function ProjectsPage({ projects }: ProjectsPageProps) {
   const [activeProject, setActiveProject] = useState<OsProject | null>(null);
 
   useSeo({
-    title: 'Systèmes & Travaux — ElmasCore',
+    title: 'Systèmes & Travaux | ElmasCore',
     description:
       'Sélection des systèmes logiciels, moteurs natifs et architectures ElmasCore.',
     keywords: ['Projets ElmasCore', 'OpenStats', 'DaloaMarket', 'NerdsBattle', 'Kiln', 'GateShield'],

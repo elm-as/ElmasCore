@@ -1,13 +1,13 @@
 import type { OsProject } from './project-types';
 
 /**
- * Tier 1 Flagship systems led by Elmas Core on https://github.com/elm-as.
+ * Product-scale systems led by Elmas Core on https://github.com/elm-as (tier set per entry).
  */
 export const CURATED_FLAGSHIPS: OsProject[] = [
   {
     id: 'openstats',
     slug: 'openstats',
-    title: 'OpenStats — Studio Statistique Souverain',
+    title: 'OpenStats : Studio Statistique Souverain',
     category: 'Data & AI',
     short_desc:
       'Suite analytique desktop open-source (Python, DuckDB, SciPy) pour statistiques inférentielles et exploration locale sans cloud.',
@@ -83,7 +83,7 @@ export const CURATED_FLAGSHIPS: OsProject[] = [
   {
     id: 'nerdsbattle',
     slug: 'nerdsbattle',
-    title: 'NerdsBattle — Arène Éducative Compétitive',
+    title: 'NerdsBattle : Arène Éducative Compétitive',
     category: 'Production Systems',
     short_desc:
       'Plateforme mobile et moteur temps réel de duels de révisions scolaires (Flutter, Supabase, WebSockets & microservice IA).',
@@ -115,7 +115,34 @@ export const CURATED_FLAGSHIPS: OsProject[] = [
       { label: 'NerdsBattle App (Flutter)', repo: 'NerdsBattle_app', url: 'https://github.com/elm-as/NerdsBattle_app' },
       { label: 'AI Quiz Service', repo: 'nerdsbattle-ai-service', url: 'https://github.com/elm-as/nerdsbattle-ai-service' },
     ],
-    featured: true,
-    tier: 1,
+    featured: false,
+    tier: 2,
+  },
+  {
+    id: 'kova',
+    slug: 'kova',
+    title: 'Kova : Recrutement & Radar d’Offres',
+    category: 'Production Systems',
+    short_desc:
+      'Plateforme double face : ATS pour recruteurs et radar d’offres avec suivi de candidatures pour les candidats.',
+    full_desc:
+      'Côté candidat : import de CV (PDF, image ou texte via OCR), offres agrégées depuis Emploi.ci, Educarriere, Remotive, Arbeitnow et Jobicy, correspondance profil / offre et préparation d’entretien. Côté recruteur : analyse et scoring de CV, questions d’entretien, comparaison de candidats, gestion multi-entreprise et abonnement Stripe.',
+    status: 'Beta',
+    tags: ['React 19', 'TypeScript', 'Supabase RLS', 'Netlify Functions', 'Stripe'],
+    stats: { Sources: '5 sites d’emploi', IA: 'DeepSeek', Paiement: 'Stripe' },
+    features: [
+      'Radar d’offres multi-sources (Côte d’Ivoire, Afrique, remote)',
+      'Extraction de CV par OCR et scoring pondéré',
+      'Suivi de candidatures et préparation d’entretien',
+      'Espace recruteur multi-entreprise avec abonnement',
+    ],
+    logo_url: null,
+    links: { github: 'https://github.com/elm-as/Kova' },
+    type: 'Web Application',
+    domain: 'Recrutement',
+    is_new: false,
+    github_repo: 'Kova',
+    featured: false,
+    tier: 2,
   },
 ];

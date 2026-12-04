@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /sys-portal-admin
-Disallow: /admin
 Disallow: /*.json$
 
 User-agent: Googlebot

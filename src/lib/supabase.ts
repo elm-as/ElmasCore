@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import { createClient } from '@supabase/supabase-js';
+import { BACKEND_ENABLED } from './feature-flags';
 
 const PLACEHOLDER_URL = 'https://placeholder.supabase.co';
 const PLACEHOLDER_KEY = 'placeholder';
@@ -10,11 +11,7 @@ const supabaseAnonKey = (viteEnv?.VITE_SUPABASE_ANON_KEY ?? '').trim();
 
 const hasValidUrl = Boolean(supabaseUrl) && supabaseUrl !== PLACEHOLDER_URL;
 const hasValidKey = Boolean(supabaseAnonKey) && supabaseAnonKey !== PLACEHOLDER_KEY;
-const supabaseConfigured = hasValidUrl && hasValidKey;
-
-if (!supabaseConfigured) {
-  console.warn('Supabase credentials missing. Data will be read-only from static fallback.');
-}
+const supabaseConfigured = BACKEND_ENABLED && hasValidUrl && hasValidKey;
 
 /**
  * Returns true when valid Supabase environment credentials are configured.

@@ -12,7 +12,7 @@ interface SkillsPageProps {
  */
 export default function SkillsPage({ githubSnapshot }: SkillsPageProps) {
   useSeo({
-    title: 'Skills, Logiciels Data/Dev & Stats GitHub — ElmasCore',
+    title: 'Skills, Logiciels Data/Dev & Stats GitHub | ElmasCore',
     description:
       'Arsenal logiciel Data Science & Économétrie (Excel, Power BI, Stata, EViews, R, SPSS, DuckDB, Jupyter), outils Dev et statistiques GitHub @elm-as en direct.',
     keywords: [

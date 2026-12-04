@@ -9,27 +9,13 @@ import { createTelemetryCollector } from './runtime/telemetry-collector.mjs';
 import { createCheckRunner } from './assertions/check-runner.mjs';
 import { printConsoleSummary, writeJsonReport } from './runtime/report-writer.mjs';
 import { runSelfTest } from './self-test.mjs';
-import { runTier1ShellWindows } from './specs/tier1-shell-windows.mjs';
-import { runTier1CatalogGithub } from './specs/tier1-catalog-github.mjs';
-import { runTier1AppsAdmin } from './specs/tier1-apps-admin.mjs';
-import { runTier2Boundaries } from './specs/tier2-boundaries.mjs';
-import { runTier3Combinations } from './specs/tier3-combinations.mjs';
-import { runTier4Acceptance } from './specs/tier4-acceptance.mjs';
-
-function parseTiersArg(raw) {
-  if (!raw || raw === 'all') return [1, 2, 3, 4];
-  return raw
-    .split(',')
-    .map((n) => Number.parseInt(n.trim(), 10))
-    .filter((n) => [1, 2, 3, 4].includes(n));
-}
+import { runPortfolioAcceptance } from './specs/portfolio-acceptance.mjs';
 
 function parseCliArgs(argv, repoRoot) {
   const opts = buildDefaultOptions(repoRoot);
   for (const arg of argv) {
     if (arg === '--self-test' || arg === '--dry-run') opts.selfTest = true;
     else if (arg === '--skip-build') opts.skipBuild = true;
-    else if (arg.startsWith('--tier=')) opts.tiers = parseTiersArg(arg.slice('--tier='.length));
     else if (arg.startsWith('--server=')) opts.serverMode = arg.slice('--server='.length);
     else if (arg.startsWith('--base-url=')) opts.baseUrl = arg.slice('--base-url='.length).replace(/\/$/, '');
     else if (arg.startsWith('--browser=')) opts.browserPreference = arg.slice('--browser='.length);
@@ -41,25 +27,9 @@ function parseCliArgs(argv, repoRoot) {
   return opts;
 }
 
-async function executeSelectedTiers(ctx, tiers) {
-  if (tiers.includes(1)) {
-    console.log('\n[Tier 1] Shell, Windows, Catalog, GitHub, Apps & SysAdmin');
-    await runTier1ShellWindows(ctx);
-    await runTier1CatalogGithub(ctx);
-    await runTier1AppsAdmin(ctx);
-  }
-  if (tiers.includes(2)) {
-    console.log('\n[Tier 2] Viewports, Bounds, Z-Index, Search & Network Boundaries');
-    await runTier2Boundaries(ctx);
-  }
-  if (tiers.includes(3)) {
-    console.log('\n[Tier 3] Deep-Link Routes & Cross-Feature Combinations');
-    await runTier3Combinations(ctx);
-  }
-  if (tiers.includes(4)) {
-    console.log('\n[Tier 4] Runtime, Exclusions, Secrets, ELMAS.md & Screenshots');
-    await runTier4Acceptance(ctx);
-  }
+async function executeSelectedTiers(ctx) {
+  console.log('\n[Portfolio] Routes, content and security switches');
+  await runPortfolioAcceptance(ctx);
 }
 
 async function runLiveSuite(options) {
@@ -88,7 +58,7 @@ async function runLiveSuite(options) {
 
     cleanupState.telemetry = createTelemetryCollector({ cdp: cleanupState.cdp, sessionId, baseUrl });
     const runner = createCheckRunner({ specFilter: options.specFilter });
-    await executeSelectedTiers({ page, telemetry: cleanupState.telemetry, runner, options }, options.tiers);
+    await executeSelectedTiers({ page, telemetry: cleanupState.telemetry, runner, options });
 
     const report = {
       timestamp: new Date().toISOString(),

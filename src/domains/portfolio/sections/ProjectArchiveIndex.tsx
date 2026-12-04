@@ -61,7 +61,7 @@ export default function ProjectArchiveIndex({
             className="group w-full py-2.5 px-2 rounded-md flex items-center justify-between gap-4 text-left hover:bg-[#FAF6EE]/[0.08] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FBBF24]"
           >
             <span className="font-editorial text-xl text-[#FAF6EE] group-hover:text-[#FBBF24] transition-colors truncate">
-              {project.title.split('—')[0].split('(')[0].trim()}
+              {project.title.split(/\s[—:]\s/)[0].split('(')[0].trim()}
             </span>
 
             <div className="flex items-center gap-2.5 shrink-0">

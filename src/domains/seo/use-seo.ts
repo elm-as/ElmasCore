@@ -17,7 +17,7 @@ export interface SeoOptions {
 }
 
 const SITE_NAME = 'Elmas Core';
-const DEFAULT_TITLE = 'Elmas Core — Collectif IT & Data | Systèmes & Jeux';
+const DEFAULT_TITLE = 'Elmas Core : Collectif IT & Data | Systèmes & Jeux';
 const DEFAULT_DESCRIPTION =
   'Collectif de Développeurs, Ingénieurs Data et Créatifs pour bâtir les systèmes et jeux de demain.';
 const DEFAULT_KEYWORDS =
@@ -70,9 +70,9 @@ function setJsonLd(data?: Record<string, unknown> | Record<string, unknown>[]): 
  */
 export function useSeo(opts: SeoOptions = {}): void {
   const title = opts.title
-    ? opts.title.includes(SITE_NAME)
+    ? opts.title.includes(SITE_NAME) || opts.title.includes('ElmasCore')
       ? opts.title
-      : `${opts.title} — ${SITE_NAME}`
+      : `${opts.title} | ${SITE_NAME}`
     : DEFAULT_TITLE;
   const description = opts.description || DEFAULT_DESCRIPTION;
   const keywords = Array.isArray(opts.keywords)
